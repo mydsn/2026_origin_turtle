@@ -174,7 +174,7 @@ static void Chassis_Data_Update(void)
 static void Chassis_Mode_Update(chassis_mode_t *mode)
 {
 	bool_t rc_ctrl_follow_gimbal = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.ch[4] < 2000 /*500*/) && (chassis_rc_ctrl.ch[4] > -2000 /*-500*/)); // 是否满足遥控器控制时底盘跟随云台模式，下面以此类推
-	bool_t big_pitch_fold_protect = (!rc_ctrl_follow_gimbal && chassis_rc_ctrl.s[0] == RC_SW_MID);
+	bool_t big_pitch_fold_protect = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && chassis_rc_ctrl.s[0] == RC_SW_DOWN);
 	bool_t rc_ctrl_rotate = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && !rc_ctrl_follow_gimbal && !big_pitch_fold_protect);
 	bool_t rc_ctrl_safe = ((chassis_rc_ctrl.s[1] == RC_SW_DOWN) || toe_is_error(RC_TOE)) || toe_is_error(WHEEL_MOTOR_1_TOE) || toe_is_error(WHEEL_MOTOR_2_TOE) || toe_is_error(WHEEL_MOTOR_3_TOE) || toe_is_error(WHEEL_MOTOR_4_TOE);
 	bool_t nav_follow_gimbal = (chassis_rc_ctrl.s[1] == RC_SW_UP) && (nav_ctrl.chassis_target_mode == NAV_CHASSIS_FOLLOW_GIMBAL);			   // 是否满足导航模式下底盘跟随云台模式，下面以此类推
@@ -482,13 +482,20 @@ static void Set_Rotate_Wz(fp32 *wz)
 static void chassis_follow_gimbal_handler(void)
 {
 	static fp32 chassis_follow_gimbal_zero_actual = CHASSIS_FOLLOW_GIMBAL_ZERO;
+	//if((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.s[0] != RC_SW_DOWN))
+	//{
+		if (my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) > 90.0f && my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) < 270.0f) // 大yaw与当前零点差角大于90度，重新找零点
+		{
+			chassis_follow_gimbal_zero_actual = Find_Chassis_Follow_Gimbal_ZERO(DM_big_yaw_motor.pos);
+		}
+		chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual); // 用于设置底盘跟随大yaw的角速度
 
-	if (my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) > 90.0f && my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) < 270.0f) // 大yaw与当前零点差角大于90度，重新找零点
-	{
-		chassis_follow_gimbal_zero_actual = Find_Chassis_Follow_Gimbal_ZERO(DM_big_yaw_motor.pos);
-	}
+	//}
+	//else
+	//{
+	//	chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO); 
+	//}
 
-	chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual); // 用于设置底盘跟随大yaw的角速度
 	chassis_control.chassis_gimbal_angle_rad = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_ZERO) * DEGREE_TO_RAD;
 
 	Set_Chassis_VxVy(chassis_control.chassis_gimbal_angle_rad, &chassis_target_speed.vx, &chassis_target_speed.vy);
@@ -599,7 +606,7 @@ void Chassis_Task(void const *argument)
 #else
 		Allocate_Can_Msg(90, 0, 0, 0, CAN_CAP_CMD);
 #endif
-		Vofa_Send_Data4(chassis_wheel_motor[0].give_current, chassis_wheel_motor[0].speed_set, chassis_wheel_motor[2].speed_now, 0);
+		//Vofa_Send_Data4(chassis_wheel_motor[0].speed_now, chassis_wheel_motor[0].speed_set, chassis_wheel_motor[1].speed_now, chassis_wheel_motor[1].speed_set);
 		vTaskDelay(2);
 	}
 }

@@ -81,7 +81,7 @@ void Send_Chassis_Task()
     while (1)
     {
         
-        Allocate_Can_Msg(rc_ctrl.rc.s[1] << 8 | (!toe_is_error(DBUS_TOE)), rc_ctrl.rc.ch[2], rc_ctrl.rc.ch[3], rc_ctrl.rc.ch[4], CAN_GIMBAL_TO_CHASSIS_FIRST_CMD);
+        Allocate_Can_Msg(rc_ctrl.rc.s[1] << 12 | rc_ctrl.rc.s[0] << 8 | (!toe_is_error(DBUS_TOE)), rc_ctrl.rc.ch[2], rc_ctrl.rc.ch[3], rc_ctrl.rc.ch[4], CAN_GIMBAL_TO_CHASSIS_FIRST_CMD);
         vTaskDelay(10);
 
         nav_data_u.single_data.nav_vx_uint = float_to_uint(NUC_Data_Receive.vx, NAV_MIN_SPEED, NAV_MAX_SPEED, 12);

@@ -50,11 +50,11 @@ void CAN2_Timer_Callback(TimerHandle_t xTimer)
     if (xQueueReceive(CAN2_send_queue, &SendCanTxMsg, 0)) // 接收队列信息,禁止等待！！！
     {
         //寻空邮箱发送数据，发送失败继续尝试发送，最多发三次
-        if (HAL_CAN_AddTxMessage(&hcan2, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box) != HAL_OK)
+        if (HAL_CAN_AddTxMessage(&hcan1, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box) != HAL_OK)
         {
-            if (HAL_CAN_AddTxMessage(&hcan2, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box) != HAL_OK)
+            if (HAL_CAN_AddTxMessage(&hcan1, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box) != HAL_OK)
             {
-                HAL_CAN_AddTxMessage(&hcan2, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box);
+                HAL_CAN_AddTxMessage(&hcan1, &SendCanTxMsg.tx_header, SendCanTxMsg.data, &send_mail_box);
             }
         }
     }
@@ -65,11 +65,13 @@ void DM_IMU_Timer_Callback(TimerHandle_t xTimer)
     //imu_request_gyro();
     uint32_t send_mail_box;
     
-    if (HAL_CAN_AddTxMessage(&hcan2, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box) != HAL_OK)
+    if (HAL_CAN_AddTxMessage(&hcan1, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box) != HAL_OK)
     {
-        if (HAL_CAN_AddTxMessage(&hcan2, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box) != HAL_OK)
+        if (HAL_CAN_AddTxMessage(&hcan1, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box) != HAL_OK)
         {
-            HAL_CAN_AddTxMessage(&hcan2, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box);
+            HAL_CAN_AddTxMessage(&hcan1, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box);
+
+            
         }
     }
 }
@@ -120,7 +122,7 @@ void Create_Can_Send_Timers(void)
 
     // 创建达妙imu can发送定时器
     DM_IMU_Timer_Handle = xTimerCreate((const char *)"DM_IMU_Timer",
-                                     (TickType_t)TIME_STAMP_1MS,                    // 1ms
+                                     (TickType_t)TIME_STAMP_2MS,                    // 2ms
                                      (UBaseType_t)pdTRUE,                           // 周期执行
                                      (void *)1,                                  
                                      (TimerCallbackFunction_t)DM_IMU_Timer_Callback); // 回调函数
@@ -133,7 +135,7 @@ void Create_Can_Send_Timers(void)
 
     // 创建达妙大yaw can发送定时器
     DM_BIG_YAW_Timer_Handle = xTimerCreate((const char *)"DM_BIG_YAW_Timer",
-                                     (TickType_t)TIME_STAMP_1MS,                    // 1ms
+                                     (TickType_t)TIME_STAMP_2MS,                    // 2ms
                                      (UBaseType_t)pdTRUE,                           // 周期执行
                                      (void *)0,                                  
                                      (TimerCallbackFunction_t)DM_BIG_YAW_Timer_Callback); // 回调函数

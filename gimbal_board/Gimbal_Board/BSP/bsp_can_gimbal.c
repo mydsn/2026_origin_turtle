@@ -44,9 +44,9 @@ QueueHandle_t CAN2_send_queue; // CAN2消息队列句柄，此队列用于储存CAN2第一次发送
 #define BIG_PITCH_SEND_QUEUE CAN1_send_queue
 #define BIG_YAW_DM6006_SEND_QUEUE CAN1_send_queue           // 大Yaw改到CAN1
 #define SMALL_YAW_SEND_QUEUE CAN1_send_queue
-#define DIAL_SEND_QUEUE CAN2_send_queue
+#define DIAL_SEND_QUEUE CAN2_send_queue                     //拨弹盘CAN2
 #define FRIC_M3508_SEND_QUEUE CAN2_send_queue                // 摩擦轮改到CAN2
-#define SMALL_PITCH_SEND_QUEUE CAN2_send_queue
+#define SMALL_PITCH_SEND_QUEUE CAN1_send_queue
 /*********************************************CAN发送消息实例*********************************************************************/
 CanTxMsgTypeDef gimbal_to_chassis_first_send_msg;  // 传rc_ctrl到下板
 CanTxMsgTypeDef gimbal_to_chassis_second_send_msg; // 传导航和裁判系统数据到下板
@@ -203,6 +203,16 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         switch (rx_header.StdId)
         {
+        case SMALL_YAW_GM6020_RecID:
+        {
+            get_motor_measure(&motor_measure_small_yaw, rx_data);
+            break;
+        }
+        case SMALL_PITCH_MF6015_RecID:
+        {
+            get_motor_measure(&motor_measure_pitch, rx_data);
+            break;
+        }
         case BIG_YAW_DM6006_RecID:
         {
             DM_big_yaw_motor.id = (rx_data[0]) & 0x0F;
@@ -215,11 +225,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             DM_big_yaw_motor.toq = uint_to_float(DM_big_yaw_motor.t_int, T_MIN, T_MAX, 12);
             DM_big_yaw_motor.Tmos = (float)(rx_data[6]);
             DM_big_yaw_motor.Tcoil = (float)(rx_data[7]);
-            break;
-        }
-        case SMALL_YAW_GM6020_RecID:
-        {
-            get_motor_measure(&motor_measure_small_yaw, rx_data);
             break;
         }
         case BIG_PITCH_DM4340_RecID:
@@ -237,6 +242,31 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             detect_hook(BIG_PITCH_DM4340_TOE);
             break;
         }
+        case FRIC1_M3508_RecID:
+        case FRIC2_M3508_RecID:
+        {
+            uint8_t i = rx_header.StdId - FRIC1_M3508_RecID;
+            get_motor_measure(&motor_measure_fric[i], rx_data);
+            if(i == 0)
+            {
+                detect_hook(FRIC_MOTOR_0_TOE);
+            }
+            else
+            {
+                detect_hook(FRIC_MOTOR_1_TOE);
+            }
+            break;
+        }
+        case DIAL_RecID:
+        {
+            get_motor_measure_LK(&motor_measure_dial, rx_data);
+            detect_hook(DIAL_MOTOR_TOE);
+//            if (trans == 1)
+//            {
+//                can_rec_cnt[1]++;
+//            }
+            break;
+        }
         default:
         {
             break;
@@ -249,13 +279,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         switch (rx_header.StdId)
         {
-        case FRIC1_M3508_RecID:
-        case FRIC2_M3508_RecID:
-        {
-            uint8_t i = rx_header.StdId - FRIC1_M3508_RecID;
-            get_motor_measure(&motor_measure_fric[i], rx_data);
-            break;
-        }
         case BIG_YAW_DMIMU_RecID:
         {
             IMU_UpdateData(rx_data);
@@ -267,19 +290,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 //            }
             break;
         }
-        case SMALL_PITCH_MF6015_RecID:
+        default:
         {
-            get_motor_measure(&motor_measure_pitch, rx_data);
-            break;
-        }
-        case DIAL_RecID:
-        {
-            get_motor_measure_LK(&motor_measure_dial, rx_data);
-            detect_hook(DIAL_MOTOR_TOE);
-//            if (trans == 1)
-//            {
-//                can_rec_cnt[1]++;
-//            }
             break;
         }
         }
@@ -384,8 +396,8 @@ void Allocate_Can_Msg(int16_t data1, int16_t data2, int16_t data3, int16_t data4
     {
         for (int i = 0; i < 4; i++)
         {
-            small_pitch_send_msg.data[2 * i] = data_array[i] & 0xFF;            // 低8位
-            small_pitch_send_msg.data[2 * i + 1] = (data_array[i] >> 8) & 0xFF; // 高8位
+            small_pitch_send_msg.data[2 * i] = (data_array[i] >> 8) & 0xFF;            // 高8位
+            small_pitch_send_msg.data[2 * i + 1] = data_array[i] & 0xFF;            // 低8位
         }
         //xQueueSend(SMALL_PITCH_SEND_QUEUE, &small_pitch_send_msg, 0); // 向队列中填充内容
         break;

@@ -1,5 +1,6 @@
 gimbal_board\gimbal_task.o: ..\Gimbal_Board\Tasks\Gimbal_Task.c
 gimbal_board\gimbal_task.o: ..\Gimbal_Board\Tasks\Gimbal_Task.h
+gimbal_board\gimbal_task.o: ../Gimbal_Board/App/struct_typedef.h
 gimbal_board\gimbal_task.o: ../Inc/main.h
 gimbal_board\gimbal_task.o: ../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h
 gimbal_board\gimbal_task.o: ../Inc/stm32f4xx_hal_conf.h
@@ -56,7 +57,6 @@ gimbal_board\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/s
 gimbal_board\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 gimbal_board\gimbal_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h
 gimbal_board\gimbal_task.o: ..\Gimbal_Board\Tasks\INS_Task_Mahony.h
-gimbal_board\gimbal_task.o: ../Gimbal_Board/App/struct_typedef.h
 gimbal_board\gimbal_task.o: ../Gimbal_Board/Drvs/bmi088driver.h
 gimbal_board\gimbal_task.o: ../Gimbal_Board/App/pid.h
 gimbal_board\gimbal_task.o: ../Gimbal_Board/App/remote_control.h

@@ -15,6 +15,7 @@
 #include "Gimbal_Task.h"
 #include "detect_task.h"
 #include "motor.h"
+#include "bsp_DMIMU.h"
 /****************************************通讯协议相关定义********************************************/
 // 帧头id
 #define PROTOCOL_HEAD_ID 0xAA
@@ -102,10 +103,10 @@ void NUC_USBD_Tx(uint8_t cmdid)
 	case CMD_ID_AUTOAIM_DATA_TX:
 		Protocol_Head.Length = LENGTH_AUTOAIM_DATA_TX + PROTOCAL_HEAD_LENGTH + CRC_TAIL_LENGTH;
 		memcpy(NUC_USBD_AutoAim_TxBuf, (uint8_t *)(&Protocol_Head), PROTOCAL_HEAD_LENGTH);
-		AutoAim_Data_Transmit.Pitch = -INS.Pitch;
-		AutoAim_Data_Transmit.Roll = -INS.Roll;
-		AutoAim_Data_Transmit.Small_Yaw = INS.Yaw > 0.0f ? (INS.Yaw - 180.0f) : (INS.Yaw + 180.0f);
-		AutoAim_Data_Transmit.Big_Yaw = AutoAim_Data_Transmit.Small_Yaw +  (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);
+		AutoAim_Data_Transmit.Pitch = -imu.pitch;
+		AutoAim_Data_Transmit.Roll = -imu.roll;
+		AutoAim_Data_Transmit.Small_Yaw = imu.yaw > 0.0f ? (imu.yaw - 180.0f) : (imu.yaw + 180.0f);
+		AutoAim_Data_Transmit.Big_Yaw = AutoAim_Data_Transmit.Small_Yaw + (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);
 		AutoAim_Data_Transmit.mode = 0; // 随便发一个值
 		AutoAim_Data_Transmit.w = INS.z;
 		AutoAim_Data_Transmit.x = INS.y;
@@ -164,7 +165,7 @@ void NUC_USBD_Tx(uint8_t cmdid)
 		Referee_Data_Transmit.bumpy_exist_enemy = 0;
 		Referee_Data_Transmit.enemy_base_flower = 0;
 		Referee_Data_Transmit.could_fire = Game_Robot_State.power_management_shooter_output;
-		//Referee_Data_Transmit.big_pitch_state = gimbal_control.big_pitch_state;
+		Referee_Data_Transmit.big_pitch_state = get_big_pitch_state();
 
 		if(Robot_Command.target_position_x == 0 && Robot_Command.target_position_y == 0)
 			Referee_Data_Transmit.rush_home = 0;

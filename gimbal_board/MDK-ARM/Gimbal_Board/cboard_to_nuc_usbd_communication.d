@@ -103,3 +103,5 @@ gimbal_board\cboard_to_nuc_usbd_communication.o: ../Gimbal_Board/Tasks/Shoot_Tas
 gimbal_board\cboard_to_nuc_usbd_communication.o: ../Gimbal_Board/Tasks/Gimbal_Task.h
 gimbal_board\cboard_to_nuc_usbd_communication.o: ../Gimbal_Board/Tasks/detect_task.h
 gimbal_board\cboard_to_nuc_usbd_communication.o: ..\Gimbal_Board\App\motor.h
+gimbal_board\cboard_to_nuc_usbd_communication.o: ../Gimbal_Board/BSP/bsp_DMIMU.h
+gimbal_board\cboard_to_nuc_usbd_communication.o: ../Inc/can.h

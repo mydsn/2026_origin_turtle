@@ -207,7 +207,8 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         case GIMBAL_TO_CHASSIS_FIRST_RecID:
         {
             uint8_t rc_connected;
-            chassis_rc_ctrl.s[1] = rx_data[0];
+            chassis_rc_ctrl.s[1] = (rx_data[0] >> 4);
+            chassis_rc_ctrl.s[0] = (rx_data[0]) & 0x0F;
             rc_connected = rx_data[1];
             chassis_rc_ctrl.ch[2] = (rx_data[2] << 8) | rx_data[3];
             chassis_rc_ctrl.ch[3] = (rx_data[4] << 8) | rx_data[5];

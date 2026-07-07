@@ -86,7 +86,7 @@ typedef struct
 	uint8_t bumpy_exist_enemy; // 1有人0没人，只管我方半场
 	uint8_t enemy_base_flower; //1基地开花，0基地未开花
 	uint8_t could_fire; //发射机构是否解锁
-	uint8_t big_pitch_state; //2完成展开，1完成折叠
+	uint8_t big_pitch_state; //2完成展开，1完成折叠, 0正在变形
 } __attribute__((__packed__)) Referee_Data_Tx;
 /*******************************************END**********************************************/
 
