@@ -12,5 +12,6 @@ void Create_Can_Send_Timers(void);
 
 #define TIME_STAMP_1MS 1
 #define TIME_STAMP_2MS 2
+#define TIME_STAMP_4MS 4
 
 #endif

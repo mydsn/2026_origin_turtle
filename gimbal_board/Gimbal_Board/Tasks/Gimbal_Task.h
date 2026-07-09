@@ -35,7 +35,7 @@
 #define BIG_YAW_MOTOR_NAV_ANGLE_PID_MAX_OUT 150.0f
 #define BIG_YAW_MOTOR_NAV_ANGLE_PID_MAX_IOUT 5.0f
 
-#define BIG_YAW_MOTOR_FOLLOW_SMALL_YAW_PID_KP 11.0f
+#define BIG_YAW_MOTOR_FOLLOW_SMALL_YAW_PID_KP 15.0f
 #define BIG_YAW_MOTOR_FOLLOW_SMALL_YAW_PID_KI 0.002f
 #define BIG_YAW_MOTOR_FOLLOW_SMALL_YAW_PID_KD 10.0f//100.0f
 #define BIG_YAW_MOTOR_FOLLOW_SMALL_YAW_PID_MAX_OUT 1200.0f
@@ -57,9 +57,9 @@
 #define SMALL_YAW_MOTOR_NORMAL_SPEED_PID_KI 0.001f 
 #define SMALL_YAW_MOTOR_NORMAL_SPEED_PID_KD 5.0f
 
-#define SMALL_YAW_MOTOR_RC_SPEED_PID_KP 80.0f // 遥控器控制的时候p改小，防止p轴震
+#define SMALL_YAW_MOTOR_RC_SPEED_PID_KP 8.0f//80.0f // 遥控器控制的时候p改小，防止p轴震
 #define SMALL_YAW_MOTOR_RC_SPEED_PID_KI 0.001f
-#define SMALL_YAW_MOTOR_RC_SPEED_PID_KD 10.0f
+#define SMALL_YAW_MOTOR_RC_SPEED_PID_KD 0.0f//10.0f
 
 #define SMALL_YAW_MOTOR_SPEED_PID_MAX_OUT 16000.0f
 #define SMALL_YAW_MOTOR_SPEED_PID_MAX_IOUT 1000.0f
@@ -68,9 +68,9 @@
 #define SMALL_YAW_MOTOR_MPC_CURRENT_FF 80.0f //40
 #define SMALL_YAW_MOTOR_SPEED_ERROR_CURRENT_FF 20.0f // 40
 
-#define SMALL_YAW_MOTOR_ANGLE_PID_KP 20.0f //20
+#define SMALL_YAW_MOTOR_ANGLE_PID_KP 2.0f //20
 #define SMALL_YAW_MOTOR_ANGLE_PID_KI 0.0f
-#define SMALL_YAW_MOTOR_ANGLE_PID_KD 3.0f  //20
+#define SMALL_YAW_MOTOR_ANGLE_PID_KD 0.0f//3.0f  //20
 #define SMALL_YAW_MOTOR_ANGLE_PID_MAX_OUT 2000.0f
 #define SMALL_YAW_MOTOR_ANGLE_PID_MAX_IOUT 100.0f
 
@@ -80,7 +80,7 @@
 #define SMALL_YAW_MOTOR_AUTO_AIM_PID_MAX_OUT 2000.0f
 #define SMALL_YAW_MOTOR_AUTO_AIM_PID_MAX_IOUT 70.0f
 
-#define PITCH_MOTOR_SPEED_PID_KP 50.0f
+#define PITCH_MOTOR_SPEED_PID_KP 40.0f//50.0f
 #define PITCH_MOTOR_SPEED_PID_KI 0.0008f
 #define PITCH_MOTOR_SPEED_PID_KD 0.0f
 #define PITCH_MOTOR_SPEED_PID_MAX_OUT 16000.0f
@@ -90,7 +90,7 @@
 #define PITCH_MOTOR_MPC_CURRENT_FF 80.0f         
 #define PITCH_MOTOR_SPEED_ERROR_CURRENT_FF 10.0f 
 
-#define PITCH_MOTOR_ANGLE_PID_KP 33.0f // 0.2f
+#define PITCH_MOTOR_ANGLE_PID_KP 22.0f//33.0f // 0.2f
 #define PITCH_MOTOR_ANGLE_PID_KI 0.0f
 #define PITCH_MOTOR_ANGLE_PID_KD 0.0f // 3.0f
 #define PITCH_MOTOR_ANGLE_PID_MAX_OUT 2000.0f
@@ -104,12 +104,12 @@
 /****************************************云台零点，限位，电机运动参数*******************************************************/
 #define SMALL_YAW_MIDDLE_ENC_ZERO (5483 - 20) // 小yaw轴中间位置编码器值，作为大yaw轴跟随小yaw轴时的参考零点
 
-#define SMALL_YAW_NAV_SEEK_ECD_MAX 5770 //导航索敌模式搜索角度最大值,为小yaw电机编码器值 5123 5841 
+#define SMALL_YAW_NAV_SEEK_ECD_MAX 5770 //导航索敌模式搜索角度最大值,为小yaw电机编码器值  224 255 5098 5825
 #define SMALL_YAW_NAV_SEEK_ECD_MIN 5193 //导航索敌模式搜索角度最小值，为小yaw电机编码器值减去8192（跟安装位置有关，索敌时电机活动范围越过编码器零点了）
 #define SMALL_YAW_NAV_SEEK_STEP 0.16 //导航索敌模式下小yaw轴每次调整的角度步进，单位：度
 
-#define PITCH_ECD_ANGLE_MAX (2961 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最大角度，用编码器值标定 3061
-#define PITCH_ECD_ANGLE_MIN (5682 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定 5532
+#define PITCH_ECD_ANGLE_MAX (3647 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最大角度，用编码器值标定 3747
+#define PITCH_ECD_ANGLE_MIN (4626 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定 4526
 //#define PITCH_ECD_ANGLE_MAX (MF6015_ECD_ANGLE_MAX * MF6015_ENC_TO_DEGREE) // pitch轴电子限位最大角度，用编码器值标定
 //#define PITCH_ECD_ANGLE_MIN (MF6015_ECD_ANGLE_MIN * MF6015_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定
 

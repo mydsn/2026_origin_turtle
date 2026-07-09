@@ -27,11 +27,15 @@ Project File Date:  05/31/2026
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\MDK-ARM\core\ARM\ARMCC\Bin'
 Build target 'Chassis_Board'
+compiling bsp_can_chassis.c...
+..\Chassis_Board\BSP\bsp_can_chassis.c(35): warning:  #47-D: incompatible redefinition of macro "NAV_MAX_SPEED"  (declared at line 45 of "../Chassis_Board/Tasks/Chassis_Task.h")
+  #define NAV_MAX_SPEED 10.0f // 导航最大速度
+..\Chassis_Board\BSP\bsp_can_chassis.c: 1 warning, 0 errors
 compiling Chassis_Task.c...
 linking...
-Program Size: Code=49004 RO-data=2880 RW-data=828 ZI-data=57748  
+Program Size: Code=48456 RO-data=2880 RW-data=760 ZI-data=57744  
 FromELF: creating hex file...
-"Chassis_Board\Chassis_Board.axf" - 0 Error(s), 0 Warning(s).
+"Chassis_Board\Chassis_Board.axf" - 0 Error(s), 1 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -65,39 +69,39 @@ Package Vendor: Keil
    * Component: ARM::CMSIS:DSP:Source:1.16.2
       Include file:  Include\arm_math.h
       Include file:  Include\arm_common_tables.h
-      Include file:  Include\arm_math_f16.h
       Include file:  Include\arm_common_tables_f16.h
-      Source file:   Source\TransformFunctions\TransformFunctions.c
-      Source file:   Source\FilteringFunctions\FilteringFunctionsF16.c
-      Source file:   Source\BasicMathFunctions\BasicMathFunctionsF16.c
-      Source file:   Source\BayesFunctions\BayesFunctions.c
-      Source file:   Source\CommonTables\CommonTables.c
       Include file:  Include\arm_const_structs.h
-      Source file:   Source\SupportFunctions\SupportFunctions.c
-      Include file:  Include\arm_const_structs_f16.h
-      Source file:   Source\StatisticsFunctions\StatisticsFunctionsF16.c
-      Source file:   Source\QuaternionMathFunctions\QuaternionMathFunctions.c
-      Source file:   Source\FilteringFunctions\FilteringFunctions.c
-      Source file:   Source\BasicMathFunctions\BasicMathFunctions.c
-      Source file:   Source\StatisticsFunctions\StatisticsFunctions.c
-      Source file:   Source\DistanceFunctions\DistanceFunctions.c
+      Include file:  Include\arm_math_f16.h
       Source file:   Source\SupportFunctions\SupportFunctionsF16.c
-      Source file:   Source\FastMathFunctions\FastMathFunctions.c
-      Source file:   Source\MatrixFunctions\MatrixFunctions.c
-      Source file:   Source\SVMFunctions\SVMFunctions.c
-      Source file:   Source\ComplexMathFunctions\ComplexMathFunctionsF16.c
-      Source file:   Source\CommonTables\CommonTablesF16.c
-      Source file:   Source\InterpolationFunctions\InterpolationFunctions.c
-      Source file:   Source\TransformFunctions\TransformFunctionsF16.c
-      Source file:   Source\InterpolationFunctions\InterpolationFunctionsF16.c
-      Source file:   Source\WindowFunctions\WindowFunctions.c
       Source file:   Source\FastMathFunctions\FastMathFunctionsF16.c
-      Source file:   Source\MatrixFunctions\MatrixFunctionsF16.c
+      Source file:   Source\ControllerFunctions\ControllerFunctions.c
+      Include file:  Include\arm_const_structs_f16.h
+      Source file:   Source\QuaternionMathFunctions\QuaternionMathFunctions.c
+      Source file:   Source\CommonTables\CommonTables.c
+      Source file:   Source\DistanceFunctions\DistanceFunctions.c
+      Source file:   Source\FastMathFunctions\FastMathFunctions.c
+      Source file:   Source\FilteringFunctions\FilteringFunctions.c
+      Source file:   Source\InterpolationFunctions\InterpolationFunctions.c
+      Source file:   Source\BasicMathFunctions\BasicMathFunctions.c
+      Source file:   Source\ComplexMathFunctions\ComplexMathFunctions.c
+      Source file:   Source\MatrixFunctions\MatrixFunctions.c
+      Source file:   Source\ComplexMathFunctions\ComplexMathFunctionsF16.c
+      Source file:   Source\SVMFunctions\SVMFunctions.c
       Source file:   Source\DistanceFunctions\DistanceFunctionsF16.c
       Source file:   Source\BayesFunctions\BayesFunctionsF16.c
-      Source file:   Source\ComplexMathFunctions\ComplexMathFunctions.c
-      Source file:   Source\ControllerFunctions\ControllerFunctions.c
       Source file:   Source\SVMFunctions\SVMFunctionsF16.c
+      Source file:   Source\CommonTables\CommonTablesF16.c
+      Source file:   Source\MatrixFunctions\MatrixFunctionsF16.c
+      Source file:   Source\TransformFunctions\TransformFunctions.c
+      Source file:   Source\InterpolationFunctions\InterpolationFunctionsF16.c
+      Source file:   Source\WindowFunctions\WindowFunctions.c
+      Source file:   Source\TransformFunctions\TransformFunctionsF16.c
+      Source file:   Source\StatisticsFunctions\StatisticsFunctions.c
+      Source file:   Source\SupportFunctions\SupportFunctions.c
+      Source file:   Source\BasicMathFunctions\BasicMathFunctionsF16.c
+      Source file:   Source\BayesFunctions\BayesFunctions.c
+      Source file:   Source\FilteringFunctions\FilteringFunctionsF16.c
+      Source file:   Source\StatisticsFunctions\StatisticsFunctionsF16.c
 Build Time Elapsed:  00:00:02
 </pre>
 </body>

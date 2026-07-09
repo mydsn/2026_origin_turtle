@@ -25,12 +25,12 @@
 #define MOTOR_DISTANCE_LENGTH 0.41f // 底盘较长的轮距
 #define WHEEL_RADIUS 0.06f  //轮半径
 #define MOTOR_REDUCTION_RATIO 13.72f  // 轮电机减速比
-#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   285.4688f		//底盘跟随云台时的后零点，单位：度
-#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	15.4688f 	// 底盘跟随云台时的右零?
-#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   195.4688f	 	// 底盘跟随云台时的左零点?
-#define CHASSIS_FOLLOW_GIMBAL_ZERO		    105.4688f   // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 105.4688 217
+#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   15.81f		//底盘跟随云台时的后零点，单位：度
+#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	282.28f 	// 底盘跟随云台时的右零? 48.52
+#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   192.28f	 	// 底盘跟随云台时的左零点?
+#define CHASSIS_FOLLOW_GIMBAL_ZERO		    102.28f   // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 79.70 113 155 86
 
-#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     145.1062f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度
+#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     139.98f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
 
 //小陀螺相关参数
 #define ROTATE_WZ_MAX 12.0  // 小陀螺正向速度,最高速，单位：rad/s

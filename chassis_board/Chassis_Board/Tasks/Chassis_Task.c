@@ -607,6 +607,8 @@ void Chassis_Task(void const *argument)
 		Allocate_Can_Msg(90, 0, 0, 0, CAN_CAP_CMD);
 #endif
 		//Vofa_Send_Data4(chassis_wheel_motor[0].speed_now, chassis_wheel_motor[0].speed_set, chassis_wheel_motor[1].speed_now, chassis_wheel_motor[1].speed_set);
+		//Vofa_Send_Data4(chassis_wheel_motor[2].speed_now, chassis_wheel_motor[2].speed_set, chassis_wheel_motor[3].speed_now, chassis_wheel_motor[3].speed_set);
+		//Vofa_Send_Data4(DM_big_yaw_motor.pos, 0, 0, 0);
 		vTaskDelay(2);
 	}
 }

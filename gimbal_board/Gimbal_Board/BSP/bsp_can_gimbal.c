@@ -43,10 +43,10 @@ QueueHandle_t CAN2_send_queue; // CAN2消息队列句柄，此队列用于储存CAN2第一次发送
 #define GIMBAL_TO_CHASSIS_THIRD_SEND_QUEUE CAN1_send_queue  // 上下板通讯改到CAN1
 #define BIG_PITCH_SEND_QUEUE CAN1_send_queue
 #define BIG_YAW_DM6006_SEND_QUEUE CAN1_send_queue           // 大Yaw改到CAN1
-#define SMALL_YAW_SEND_QUEUE CAN1_send_queue
-#define DIAL_SEND_QUEUE CAN2_send_queue                     //拨弹盘CAN2
-#define FRIC_M3508_SEND_QUEUE CAN2_send_queue                // 摩擦轮改到CAN2
-#define SMALL_PITCH_SEND_QUEUE CAN1_send_queue
+#define SMALL_YAW_SEND_QUEUE CAN2_send_queue
+#define DIAL_SEND_QUEUE CAN1_send_queue                     //拨弹盘CAN2
+#define FRIC_M3508_SEND_QUEUE CAN1_send_queue                // 摩擦轮改到CAN2
+#define SMALL_PITCH_SEND_QUEUE CAN2_send_queue
 /*********************************************CAN发送消息实例*********************************************************************/
 CanTxMsgTypeDef gimbal_to_chassis_first_send_msg;  // 传rc_ctrl到下板
 CanTxMsgTypeDef gimbal_to_chassis_second_send_msg; // 传导航和裁判系统数据到下板
@@ -203,16 +203,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 
         switch (rx_header.StdId)
         {
-        case SMALL_YAW_GM6020_RecID:
-        {
-            get_motor_measure(&motor_measure_small_yaw, rx_data);
-            break;
-        }
-        case SMALL_PITCH_MF6015_RecID:
-        {
-            get_motor_measure(&motor_measure_pitch, rx_data);
-            break;
-        }
         case BIG_YAW_DM6006_RecID:
         {
             DM_big_yaw_motor.id = (rx_data[0]) & 0x0F;
@@ -288,6 +278,17 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
 //            {
 //                can_rec_cnt[2]++;
 //            }
+            break;
+        }
+        case SMALL_YAW_GM6020_RecID:
+        {
+            get_motor_measure(&motor_measure_small_yaw, rx_data);
+            break;
+        }
+        case SMALL_PITCH_MF6015_RecID:
+        {
+            get_motor_measure(&motor_measure_pitch, rx_data);
+			detect_hook(SMALL_PITCH_MF6015_TOE);
             break;
         }
         default:
@@ -450,6 +451,9 @@ void enable_DM(uint8_t id, uint8_t ctrl_mode)
     TX_Data[6] = 0xff;
     TX_Data[7] = 0xfc;
 
+    //if(id == BIG_YAW_DM6006_TransID)
+    //HAL_CAN_AddTxMessage(&hcan2, &Tx_Msg, TX_Data, &send_mail_box);
+    //else
     HAL_CAN_AddTxMessage(&hcan1, &Tx_Msg, TX_Data, &send_mail_box);
 }
 
@@ -479,6 +483,9 @@ void disable_DM(uint8_t id, uint8_t ctrl_mode)
     TX_Data[6] = 0xff;
     TX_Data[7] = 0xfd;
 
+    //if(id == BIG_YAW_DM6006_TransID)
+    //HAL_CAN_AddTxMessage(&hcan2, &Tx_Msg, TX_Data, &send_mail_box);
+    //else
     HAL_CAN_AddTxMessage(&hcan1, &Tx_Msg, TX_Data, &send_mail_box);
 }
 
