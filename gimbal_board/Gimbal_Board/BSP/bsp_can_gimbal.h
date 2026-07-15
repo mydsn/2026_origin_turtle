@@ -41,6 +41,7 @@
 /***********************************************************************************/
 
 #define LK_MOTOR_TORQUE_CONTROL_CMD_ID 0xA1 // 领控拨弹盘电机命令ID
+#define LK_MOTOR_READ_ERROR_CMD_ID 0x9A // 领控拨弹盘电机读取错误位命令ID
 
 typedef enum
 {

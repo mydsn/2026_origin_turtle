@@ -103,3 +103,5 @@ gimbal_board\send_chassis_task.o: ../Inc/usbd_conf.h
 gimbal_board\send_chassis_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h
 gimbal_board\send_chassis_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h
 gimbal_board\send_chassis_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h
+gimbal_board\send_chassis_task.o: ..\Gimbal_Board\Tasks\Gimbal_Task.h
+gimbal_board\send_chassis_task.o: ../Gimbal_Board/BSP/bsp_DMIMU.h

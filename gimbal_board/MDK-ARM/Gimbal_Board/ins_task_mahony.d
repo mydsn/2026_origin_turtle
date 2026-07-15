@@ -61,6 +61,8 @@ gimbal_board\ins_task_mahony.o: ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS
 gimbal_board\ins_task_mahony.o: ../Gimbal_Board/BSP/bsp_Cboard_imu_pwm.h
 gimbal_board\ins_task_mahony.o: ../Gimbal_Board/BSP/bsp_spi.h
 gimbal_board\ins_task_mahony.o: ../Gimbal_Board/Drvs/ist8310driver.h
+gimbal_board\ins_task_mahony.o: ../Gimbal_Board/BSP/bsp_DMIMU.h
+gimbal_board\ins_task_mahony.o: ../Inc/can.h
 gimbal_board\ins_task_mahony.o: ../Gimbal_Board/algorithm/ahrs.h
 gimbal_board\ins_task_mahony.o: ../Gimbal_Board/algorithm/AHRS_MiddleWare.h
 gimbal_board\ins_task_mahony.o: ..\Gimbal_Board\Tasks\detect_task.h

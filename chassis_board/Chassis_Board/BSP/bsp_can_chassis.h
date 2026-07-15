@@ -2,7 +2,7 @@
  * @file: bsp_can_chassis.h
  * @author: Shiki
  * @date: 2025.10.21
- * @brief:	哨兵2026赛季CAN通讯支持包,此文件适配底盘C板
+ * @brief:	哨兵2026赛�??CAN通�??�?持包,此文件适配底盘C�?
  *****************************************************************************************************************************/
 
 #ifndef BSP_CAN_H
@@ -16,10 +16,10 @@
 #include "task.h"
 
 /*********************************CAN接收ID*******************************************/
-#define BIG_YAW_DM6006_RecID 0x300           // CAN1,下板需要接收大yaw的电机位置数据用于底盘跟随云台
-#define GIMBAL_TO_CHASSIS_FIRST_RecID 0x10  // CAN1,来自云台板发送的遥控器数据
+#define BIG_YAW_DM6006_RecID 0x300           // CAN1,下板需要接收大yaw的电机位�?数据用于底盘跟随云台
+#define GIMBAL_TO_CHASSIS_FIRST_RecID 0x10  // CAN1,来自云台板发送的遥控器数�?
 #define GIMBAL_TO_CHASSIS_SECOND_RecID 0x11 // CAN1,来自云台板发送的导航+裁判系统数据
-// ============== 底盘舵电机ID (已移除，改用全向轮) ==============
+#define GIMBAL_TO_CHASSIS_THIRD_RecID 0x101 // CAN1,来自云台板发逾的�敹用全向�?) ==============
 // #define STEER1_GM6020_RecID 0x205            // CAN1
 // #define STEER2_GM6020_RecID 0x206            // CAN1
 // #define STEER3_GM6020_RecID 0x207            // CAN1
@@ -30,37 +30,37 @@
 #define WHEEL3_M3508_RecID 0x203 // CAN2
 #define WHEEL4_M3508_RecID 0x204 // CAN2
 #define CAP_RecID 0x130          // CAN2 超电
-#define POWER_METER_RecID 0x123  // CAN2,功率计
+#define POWER_METER_RecID 0x123  // CAN2,功率�?
 /*********************************CAN发送ID*******************************************/
-// #define STEER_GM6020_TransID 0x1FE // CAN1,4个6020一起发
-#define WHEEL_M3508_TransID 0x200  // CAN2,4个3508一起发
+// #define STEER_GM6020_TransID 0x1FE // CAN1,4�?6020一起发
+#define WHEEL_M3508_TransID 0x200  // CAN2,4�?3508一起发
 #define CAP_TransID 0x140          // CAN2 超电
-#define POWER_METER_TransID 0x124  // CAN2,功率计
+#define POWER_METER_TransID 0x124  // CAN2,功率�?
 
 
 typedef enum
 {
-//     CAN_STEER_GM6020_CMD,  // 已移除，改用全向轮
+//     CAN_STEER_GM6020_CMD,  // 已移除，改用全向�?
     CAN_WHEEL_M3508_CMD,
     CAN_CAP_CMD,
-} CAN_CMD_ID; // CAN发送命令类型,用于把不同的can消息送入对应消息队列统一发送
+} CAN_CMD_ID; // CAN发送命令类�?,用于把不同的can消息送入对应消息队列统一发�?
 
 typedef struct
 {
     char s[2];
     int16_t ch[5];
-} chassis_rc_ctrl_t; // 底盘任务需要使用的遥控器数据，由云台C板通过can传到底盘C板
+} chassis_rc_ctrl_t; // 底盘任务需要使用的遥控器数�?，由云台C板通过can传到底盘C�?
 
 typedef struct
 {
     CAN_TxHeaderTypeDef tx_header;
     uint8_t data[8];
-} CanTxMsgTypeDef; // CAN报文结构体，用于can发送队列
+} CanTxMsgTypeDef; // CAN报文结构体，用于can发送队�?
 
 extern chassis_rc_ctrl_t chassis_rc_ctrl;
-extern QueueHandle_t CAN1_send_queue; // CAN1消息队列句柄,此队列用于储存CAN1的发送消息
-extern QueueHandle_t CAN2_send_queue; // CAN2消息队列句柄，此队列用于储存CAN2的发送消息
-extern uint32_t real_power; //功率计数据
+extern QueueHandle_t CAN1_send_queue; // CAN1消息队列句柄,此队列用于储存CAN1的发送消�?
+extern QueueHandle_t CAN2_send_queue; // CAN2消息队列句柄，�?�队列用于储存CAN2的发送消�?
+extern uint32_t real_power; //功率计数�?
 
 void Can_Filter_Init(void);
 void Can_Msg_Init(void);

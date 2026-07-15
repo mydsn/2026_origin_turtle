@@ -290,6 +290,7 @@ __weak void Send_Chassis_Task(void const *argument)
   /* USER CODE END Send_Chassis_Task */
 }
 
+
 /* Private application code --------------------------------------------------*/
 /* USER CODE BEGIN Application */
 

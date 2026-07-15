@@ -59,3 +59,4 @@ gimbal_board\can_timer_task.o: ../Middlewares/Third_Party/FreeRTOS/Source/includ
 gimbal_board\can_timer_task.o: ../Gimbal_Board/App/pid.h
 gimbal_board\can_timer_task.o: ../Gimbal_Board/App/struct_typedef.h
 gimbal_board\can_timer_task.o: ../Gimbal_Board/BSP/bsp_DMIMU.h
+gimbal_board\can_timer_task.o: ..\Gimbal_Board\Tasks\detect_task.h

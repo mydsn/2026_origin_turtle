@@ -217,8 +217,9 @@ static void Allocate_Motor_Weight(power_limitor_t *power_limiter, const chassis_
 
     for (int i = 0; i < 4; i++)
     {
-        power_limiter->wheel_motors.weight[i] = limit(
-            wheel_motor[i].give_current * cfg->current_gain + wheel_motor[i].speed_now * cfg->speed_gain,
-            cfg->weight_min, cfg->weight_max);
+        //power_limiter->wheel_motors.weight[i] = limit(
+        //    wheel_motor[i].give_current * cfg->current_gain + wheel_motor[i].speed_now * cfg->speed_gain,
+        //    cfg->weight_min, cfg->weight_max);
+        power_limiter->wheel_motors.weight[i] = 5.0f;
     }
 }

@@ -1,7 +1,7 @@
 Dependencies for Project 'Gimbal_Board', Target 'Gimbal_Board': (DO NOT MODIFY !)
 CompilerVersion: 5060960::V5.06 update 7 (build 960)::.\ARMCC
 F (startup_stm32f407xx.s)(0x6A4CF9F3)(--cpu Cortex-M4.fp.sp -g --apcs=interwork -I ../Inc-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include--pd "__UVISION_VERSION SETA 536" --pd "_RTE_ SETA 1" --pd "STM32F407xx SETA 1" --pd "_RTE_ SETA 1"--list startup_stm32f407xx.lst --xref -o gimbal_board\startup_stm32f407xx.o --depend gimbal_board\startup_stm32f407xx.d)
-F (../Src/main.c)(0x6A4B110A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\main.o --omf_browse gimbal_board\main.crf --depend gimbal_board\main.d)
+F (../Src/main.c)(0x6A5612CA)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\main.o --omf_browse gimbal_board\main.crf --depend gimbal_board\main.d)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
 I (../Inc/stm32f4xx_hal_conf.h)(0x6A16F62D)
@@ -69,7 +69,7 @@ I (D:\MDK-ARM\core\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\string.h)(0x6025237E)
 I (../Inc/gpio.h)(0x6A16F62D)
-I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A357CF0)
+I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A574E24)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_usart.h)(0x6A16F62D)
@@ -138,7 +138,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
-F (../Src/freertos.c)(0x6A16F62E)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\freertos.o --omf_browse gimbal_board\freertos.crf --depend gimbal_board\freertos.d)
+F (../Src/freertos.c)(0x6A52718C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\freertos.o --omf_browse gimbal_board\freertos.crf --depend gimbal_board\freertos.d)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -192,7 +192,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
-F (../Src/can.c)(0x6A4E2FEB)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\can.o --omf_browse gimbal_board\can.crf --depend gimbal_board\can.d)
+F (../Src/can.c)(0x6A527031)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\can.o --omf_browse gimbal_board\can.crf --depend gimbal_board\can.d)
 I (../Inc/can.h)(0x6A16F62D)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
@@ -835,7 +835,7 @@ I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6A16F62D)
 I (../Gimbal_Board/App/Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
@@ -919,7 +919,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E
 I (../Inc/stm32f4xx_it.h)(0x6A16F62D)
 I (../Gimbal_Board/App/Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
@@ -2422,6 +2422,61 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6A16F62D)
+F (..\Gimbal_Board\Tasks\LED_Task.c)(0x6A16F62D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\led_task.o --omf_browse gimbal_board\led_task.crf --depend gimbal_board\led_task.d)
+I (..\Gimbal_Board\Tasks\LED_Task.h)(0x6A16F62D)
+I (../Inc/main.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
+I (../Inc/stm32f4xx_hal_conf.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Include/core_cm4.h)(0x6A16F62D)
+I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
+I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6A16F62D)
+I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6A16F62D)
+I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_exti.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_crc.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_i2c.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_i2c_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h)(0x6A16F62D)
+I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6A16F62D)
+I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
+I (../Inc/FreeRTOSConfig.h)(0x6A16F62D)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
+I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
 F (..\Gimbal_Board\Tasks\detect_task.c)(0x6A4A7AC4)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\detect_task.o --omf_browse gimbal_board\detect_task.crf --depend gimbal_board\detect_task.d)
 I (..\Gimbal_Board\Tasks\detect_task.h)(0x6A4A7ABA)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
@@ -2479,7 +2534,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6A16F62D)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
@@ -2516,61 +2571,6 @@ I (D:\MDK-ARM\core\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6A16F62D)
-F (..\Gimbal_Board\Tasks\LED_Task.c)(0x6A16F62D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\led_task.o --omf_browse gimbal_board\led_task.crf --depend gimbal_board\led_task.d)
-I (..\Gimbal_Board\Tasks\LED_Task.h)(0x6A16F62D)
-I (../Inc/main.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
-I (../Inc/stm32f4xx_hal_conf.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_def.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f4xx.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/stm32f407xx.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Include/core_cm4.h)(0x6A16F62D)
-I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
-I (../Drivers/CMSIS/Include/cmsis_version.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Include/cmsis_compiler.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Include/cmsis_armcc.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Include/mpu_armv7.h)(0x6A16F62D)
-I (../Drivers/CMSIS/Device/ST/STM32F4xx/Include/system_stm32f4xx.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy/stm32_hal_legacy.h)(0x6A16F62D)
-I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_rcc_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_gpio_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_exti.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_dma_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_cortex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_can.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_crc.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_flash_ramfunc.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_i2c.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_i2c_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pwr_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_ll_usb.h)(0x6A16F62D)
-I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_pcd_ex.h)(0x6A16F62D)
-I (../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS/cmsis_os.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
-I (../Inc/FreeRTOSConfig.h)(0x6A16F62D)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/projdefs.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/portable.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/deprecated_definitions.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F/portmacro.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/mpu_wrappers.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
-I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
 F (..\Gimbal_Board\Tasks\referee_usart_task.c)(0x6A16F62D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\referee_usart_task.o --omf_browse gimbal_board\referee_usart_task.crf --depend gimbal_board\referee_usart_task.d)
 I (..\Gimbal_Board\Tasks\referee_usart_task.h)(0x6A16F62D)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
@@ -2636,9 +2636,9 @@ I (../Gimbal_Board/support/crcs.h)(0x6A16F62D)
 I (../Gimbal_Board/App/referee.h)(0x6A227781)
 I (../Gimbal_Board/BSP/bsp_usart.h)(0x6A16F62D)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
-F (..\Gimbal_Board\Tasks\Can_Timer_Task.c)(0x6A4E6DE0)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\can_timer_task.o --omf_browse gimbal_board\can_timer_task.crf --depend gimbal_board\can_timer_task.d)
+F (..\Gimbal_Board\Tasks\Can_Timer_Task.c)(0x6A576992)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\can_timer_task.o --omf_browse gimbal_board\can_timer_task.crf --depend gimbal_board\can_timer_task.d)
 I (..\Gimbal_Board\Tasks\Can_Timer_Task.h)(0x6A4DC11D)
-I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A357CF0)
+I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A574E24)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -2696,8 +2696,9 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_DMIMU.h)(0x6A16F62D)
-F (..\Gimbal_Board\Tasks\Send_Chassis_Task.c)(0x6A4BCD12)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\send_chassis_task.o --omf_browse gimbal_board\send_chassis_task.crf --depend gimbal_board\send_chassis_task.d)
-I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A357CF0)
+I (..\Gimbal_Board\Tasks\detect_task.h)(0x6A4A7ABA)
+F (..\Gimbal_Board\Tasks\Send_Chassis_Task.c)(0x6A55297B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\send_chassis_task.o --omf_browse gimbal_board\send_chassis_task.crf --depend gimbal_board\send_chassis_task.d)
+I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A574E24)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -2765,7 +2766,7 @@ I (D:\MDK-ARM\core\ARM\ARMCC\include\stdio.h)(0x60252374)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\string.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (../Gimbal_Board/App/Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math_types.h)(0x66A6B132)
@@ -2798,8 +2799,10 @@ I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_def.h)(0x6A16F62D)
 I (../Inc/usbd_conf.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6A16F62D)
-F (..\Gimbal_Board\Tasks\Shoot_Task.c)(0x6A4EA973)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\shoot_task.o --omf_browse gimbal_board\shoot_task.crf --depend gimbal_board\shoot_task.d)
-I (..\Gimbal_Board\Tasks\Shoot_Task.h)(0x6A32ACC3)
+I (..\Gimbal_Board\Tasks\Gimbal_Task.h)(0x6A57A714)
+I (../Gimbal_Board/BSP/bsp_DMIMU.h)(0x6A16F62D)
+F (..\Gimbal_Board\Tasks\Shoot_Task.c)(0x6A567EBD)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\shoot_task.o --omf_browse gimbal_board\shoot_task.crf --depend gimbal_board\shoot_task.d)
+I (..\Gimbal_Board\Tasks\Shoot_Task.h)(0x6A56044B)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
 I (../Inc/stm32f4xx_hal_conf.h)(0x6A16F62D)
@@ -2853,7 +2856,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
-I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A357CF0)
+I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A574E24)
 I (../Inc/can.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
@@ -2867,7 +2870,7 @@ I (D:\MDK-ARM\core\ARM\ARMCC\include\string.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdlib.h)(0x60252374)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\math.h)(0x60252378)
 I (../Gimbal_Board/App/Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math_types.h)(0x66A6B132)
@@ -2903,8 +2906,8 @@ I (../Gimbal_Board/App/Vofa_send.h)(0x6A16F62D)
 I (../Gimbal_Board/support/user_common_lib.h)(0x6A16F62D)
 I (../Gimbal_Board/App/motor.h)(0x6A4126EA)
 I (..\Gimbal_Board\Tasks\detect_task.h)(0x6A4A7ABA)
-F (..\Gimbal_Board\Tasks\Gimbal_Task.c)(0x6A4EC703)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\gimbal_task.o --omf_browse gimbal_board\gimbal_task.crf --depend gimbal_board\gimbal_task.d)
-I (..\Gimbal_Board\Tasks\Gimbal_Task.h)(0x6A4EAA64)
+F (..\Gimbal_Board\Tasks\Gimbal_Task.c)(0x6A57A7DA)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\gimbal_task.o --omf_browse gimbal_board\gimbal_task.crf --depend gimbal_board\gimbal_task.d)
+I (..\Gimbal_Board\Tasks\Gimbal_Task.h)(0x6A57A714)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
@@ -2959,12 +2962,12 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
-I (..\Gimbal_Board\Tasks\INS_Task_Mahony.h)(0x6A1F16A0)
+I (..\Gimbal_Board\Tasks\INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (../Gimbal_Board/App/remote_control.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_rc.h)(0x6A16F62D)
-I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A357CF0)
+I (../Gimbal_Board/BSP/bsp_can_gimbal.h)(0x6A574E24)
 I (../Inc/can.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_DMIMU.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_dwt.h)(0x6A16F62D)
@@ -3066,8 +3069,8 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
-F (..\Gimbal_Board\Tasks\INS_Task_Mahony.c)(0x6A4B0FFA)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\ins_task_mahony.o --omf_browse gimbal_board\ins_task_mahony.crf --depend gimbal_board\ins_task_mahony.d)
-I (..\Gimbal_Board\Tasks\INS_Task_Mahony.h)(0x6A1F16A0)
+F (..\Gimbal_Board\Tasks\INS_Task_Mahony.c)(0x6A520DCD)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\ins_task_mahony.o --omf_browse gimbal_board\ins_task_mahony.crf --depend gimbal_board\ins_task_mahony.d)
+I (..\Gimbal_Board\Tasks\INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
 I (../Inc/stm32f4xx_hal_conf.h)(0x6A16F62D)
@@ -3127,6 +3130,8 @@ I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_Cboard_imu_pwm.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_spi.h)(0x6A16F62D)
 I (../Gimbal_Board/Drvs/ist8310driver.h)(0x6A16F62D)
+I (../Gimbal_Board/BSP/bsp_DMIMU.h)(0x6A16F62D)
+I (../Inc/can.h)(0x6A16F62D)
 I (../Gimbal_Board/algorithm/ahrs.h)(0x6A16F62D)
 I (../Gimbal_Board/algorithm/AHRS_MiddleWare.h)(0x6A16F62D)
 I (..\Gimbal_Board\Tasks\detect_task.h)(0x6A4A7ABA)
@@ -3466,7 +3471,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
 F (..\Gimbal_Board\BSP\bsp_can_gimbal.c)(0x6A4E844A)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\bsp_can_gimbal.o --omf_browse gimbal_board\bsp_can_gimbal.crf --depend gimbal_board\bsp_can_gimbal.d)
-I (..\Gimbal_Board\BSP\bsp_can_gimbal.h)(0x6A357CF0)
+I (..\Gimbal_Board\BSP\bsp_can_gimbal.h)(0x6A574E24)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stddef.h)(0x6025237E)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
@@ -4161,7 +4166,7 @@ I (../Gimbal_Board/support/crcs.h)(0x6A16F62D)
 I (../Gimbal_Board/BSP/bsp_usart.h)(0x6A16F62D)
 I (../Gimbal_Board/App/struct_typedef.h)(0x6A16F62D)
 I (..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
@@ -4196,7 +4201,7 @@ I (../Inc/usbd_conf.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h)(0x6A16F62D)
 I (../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h)(0x6A16F62D)
 I (../Gimbal_Board/Tasks/detect_task.h)(0x6A4A7ABA)
-F (..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.c)(0x6A47369B)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\cboard_to_nuc_usbd_communication.o --omf_browse gimbal_board\cboard_to_nuc_usbd_communication.crf --depend gimbal_board\cboard_to_nuc_usbd_communication.d)
+F (..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.c)(0x6A577D1C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Gimbal_Board/Drvs -I ../Gimbal_Board/support -I ../Gimbal_Board/Tasks -I ../Gimbal_Board/BSP -I ../Gimbal_Board/App -I ../Gimbal_Board/algorithm-I.\RTE\_Gimbal_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o gimbal_board\cboard_to_nuc_usbd_communication.o --omf_browse gimbal_board\cboard_to_nuc_usbd_communication.crf --depend gimbal_board\cboard_to_nuc_usbd_communication.d)
 I (..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.h)(0x6A471D67)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\stdint.h)(0x6025237E)
 I (../Inc/main.h)(0x6A16F62D)
@@ -4252,7 +4257,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/queue.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h)(0x6A16F62E)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h)(0x6A16F62E)
 I (..\Gimbal_Board\App\struct_typedef.h)(0x6A16F62D)
-I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A1F16A0)
+I (../Gimbal_Board/Tasks/INS_Task_Mahony.h)(0x6A51F0D1)
 I (../Gimbal_Board/Drvs/bmi088driver.h)(0x6A16F62D)
 I (../Gimbal_Board/App/pid.h)(0x6A16F62D)
 I (D:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include\arm_math.h)(0x66A6B132)
@@ -4294,8 +4299,8 @@ I (..\Gimbal_Board\App\protocol.h)(0x6A16F62D)
 I (../Gimbal_Board/support/fifo.h)(0x6A16F62D)
 I (../Inc/tim.h)(0x6A16F62D)
 I (../Inc/usb_device.h)(0x6A16F62D)
-I (../Gimbal_Board/Tasks/Shoot_Task.h)(0x6A32ACC3)
-I (../Gimbal_Board/Tasks/Gimbal_Task.h)(0x6A4EAA64)
+I (../Gimbal_Board/Tasks/Shoot_Task.h)(0x6A56044B)
+I (../Gimbal_Board/Tasks/Gimbal_Task.h)(0x6A57A714)
 I (../Gimbal_Board/Tasks/detect_task.h)(0x6A4A7ABA)
 I (..\Gimbal_Board\App\motor.h)(0x6A4126EA)
 I (../Gimbal_Board/BSP/bsp_DMIMU.h)(0x6A16F62D)

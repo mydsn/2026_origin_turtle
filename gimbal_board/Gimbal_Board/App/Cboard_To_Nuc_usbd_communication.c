@@ -105,13 +105,13 @@ void NUC_USBD_Tx(uint8_t cmdid)
 		memcpy(NUC_USBD_AutoAim_TxBuf, (uint8_t *)(&Protocol_Head), PROTOCAL_HEAD_LENGTH);
 		AutoAim_Data_Transmit.Pitch = -imu.pitch;
 		AutoAim_Data_Transmit.Roll = -imu.roll;
-		AutoAim_Data_Transmit.Small_Yaw = imu.yaw > 0.0f ? (imu.yaw - 180.0f) : (imu.yaw + 180.0f);
+		AutoAim_Data_Transmit.Small_Yaw = (imu.yaw > 0.0f ? (imu.yaw - 180.0f) : (imu.yaw + 180.0f));
 		AutoAim_Data_Transmit.Big_Yaw = AutoAim_Data_Transmit.Small_Yaw + (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);
 		AutoAim_Data_Transmit.mode = 0; // 随便发一个值
-		AutoAim_Data_Transmit.w = INS.z;
-		AutoAim_Data_Transmit.x = INS.y;
-		AutoAim_Data_Transmit.y = -INS.x;
-		AutoAim_Data_Transmit.z = -INS.w;
+		AutoAim_Data_Transmit.w = imu.q[0];
+		AutoAim_Data_Transmit.x = imu.q[1];//+
+		AutoAim_Data_Transmit.y = imu.q[2];//-
+		AutoAim_Data_Transmit.z = imu.q[3];//-
 		AutoAim_Data_Transmit.small_yaw_speed = gimbal_small_yaw_motor.INS_speed_now;
 		AutoAim_Data_Transmit.pitch_speed = gimbal_pitch_motor.INS_speed_now;
 		AutoAim_Data_Transmit.bullet_shoot_num = 0; // 随便发一个值

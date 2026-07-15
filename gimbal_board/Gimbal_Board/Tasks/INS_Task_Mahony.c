@@ -31,6 +31,7 @@
 #include "bsp_spi.h"
 #include "bmi088driver.h"
 #include "ist8310driver.h"
+#include "bsp_DMIMU.h"
 #include "ahrs.h"
 
 #include "detect_task.h"
@@ -168,6 +169,19 @@ static fp32 INS_mag[3] = {0.0f, 0.0f, 0.0f};
 static fp32 INS_quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
 fp32 INS_angle[3] = {0.0f, 0.0f, 0.0f};      //euler angle, unit rad.欧拉角 单位 rad
 
+//DM加速度计低通滤波
+static fp32 DMIMU_quat[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+static fp32 DMIMU_angle[3] = {0.0f, 0.0f, 0.0f};
+
+static fp32 DMIMU_accel_fliter_1[3] = {0.0f, 0.0f, 0.0f};
+static fp32 DMIMU_accel_fliter_2[3] = {0.0f, 0.0f, 0.0f};
+static fp32 DMIMU_accel_fliter_3[3] = {0.0f, 0.0f, 0.0f};
+static const fp32 DMIMU_fliter_num[3] = {1.9933f ,-0.9933f ,0.00335f};//{1.929454039488895f, -0.93178349823448126f, 0.002329458745586203f};
+
+static fp32 DMIMU_mag[3] = {0.0f, 0.0f, 0.0f};
+
+DMIMU_Angle_t DMIMU_Angle;
+
 /**
   * @brief          imu task, init bmi088, ist8310, calculate the euler angle
   * @param[in]      pvParameters: NULL
@@ -201,6 +215,7 @@ void INS_Task(void const *pvParameters)
 
     PID_init(&INS.imu_temp_pid, PID_POSITION, imu_temp_pid, TEMPERATURE_PID_MAX_OUT, TEMPERATURE_PID_MAX_IOUT);
     AHRS_init(INS_quat, INS.Accel, INS_mag);
+    //AHRS_init(DMIMU_quat, imu.accel, DMIMU_mag);
 
     //get the handle of task
     //获取当前任务的任务句柄，
@@ -290,7 +305,32 @@ void INS_Task(void const *pvParameters)
         INS.x = INS_quat[1];
         INS.y = INS_quat[2];
         INS.z = INS_quat[3];
+        /*
+        DMIMU_accel_fliter_1[0] = DMIMU_accel_fliter_2[0];
+        DMIMU_accel_fliter_2[0] = DMIMU_accel_fliter_3[0];
+        DMIMU_accel_fliter_3[0] = DMIMU_accel_fliter_2[0] * DMIMU_fliter_num[0] + DMIMU_accel_fliter_1[0] * DMIMU_fliter_num[1] + imu.accel[0] * DMIMU_fliter_num[2];
 
+        DMIMU_accel_fliter_1[1] = DMIMU_accel_fliter_2[1];
+        DMIMU_accel_fliter_2[1] = DMIMU_accel_fliter_3[1];
+        DMIMU_accel_fliter_3[1] = DMIMU_accel_fliter_2[1] * DMIMU_fliter_num[0] + DMIMU_accel_fliter_1[1] * DMIMU_fliter_num[1] + imu.accel[1] * DMIMU_fliter_num[2];
+
+        DMIMU_accel_fliter_1[2] = DMIMU_accel_fliter_2[2];
+        DMIMU_accel_fliter_2[2] = DMIMU_accel_fliter_3[2];
+        DMIMU_accel_fliter_3[2] = DMIMU_accel_fliter_2[2] * DMIMU_fliter_num[0] + DMIMU_accel_fliter_1[2] * DMIMU_fliter_num[1] + imu.accel[2] * DMIMU_fliter_num[2];
+
+        AHRS_update(DMIMU_quat, timing_time, imu.gyro, DMIMU_accel_fliter_3, DMIMU_mag);
+
+        get_angle(DMIMU_quat, DMIMU_angle + AXIS_Z, DMIMU_angle + AXIS_Y, DMIMU_angle + AXIS_X);
+
+        DMIMU_Angle.Yaw = DMIMU_angle[AXIS_Z] * 180.0f / 3.141592653589f;
+        DMIMU_Angle.Pitch = DMIMU_angle[AXIS_Y] * 180.0f / 3.141592653589f;
+        DMIMU_Angle.Roll = DMIMU_angle[AXIS_X] * 180.0f / 3.141592653589f;
+
+        DMIMU_Angle.w = DMIMU_quat[0];
+        DMIMU_Angle.x = DMIMU_quat[1];
+        DMIMU_Angle.y = DMIMU_quat[2];
+        DMIMU_Angle.z = DMIMU_quat[3];
+        */
       // 第一次循环执行完成后，释放信号量通知Gimbal_Task启动
      if (first_loop_done == 0)
      {

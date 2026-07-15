@@ -87,6 +87,19 @@ typedef struct
 
   pid_type_def imu_temp_pid; // bmi088ÎÂ¶È¿ØÖÆPID
 } INS_mahony_t;
+
+typedef struct
+{
+    fp32 Yaw;
+    fp32 Pitch;
+    fp32 Roll;
+    fp32 w;
+    fp32 x;
+    fp32 y;
+    fp32 z;
+} DMIMU_Angle_t;
+
+extern DMIMU_Angle_t DMIMU_Angle;
 extern INS_mahony_t INS;
 
 /**

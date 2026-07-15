@@ -10,10 +10,15 @@
 #include "user_common_lib.h"
 #include "Referee.h"
 #include "Cboard_To_Nuc_usbd_communication.h"
+#include "Gimbal_Task.h"
+#include "bsp_DMIMU.h"
 
 /*********************************导航数据解析参数*******************************************/
 #define NAV_MAX_SPEED 10.0f  // 导航最大速度
 #define NAV_MIN_SPEED -10.0f // 导航最小速度
+/**************************云台姿态数据解析参数***************************/
+#define IMU_YAW_MAX_ANGLE 180.0f // IMU最大角度
+#define IMU_YAW_MIN_ANGLE -180.0f // IMU最小角度
 /**************************哨兵健康状态枚举体***************************/
 typedef enum
 {
@@ -38,6 +43,20 @@ union
         uint64_t reserved : 12;         // 保留位
     }single_data;
 } __attribute__((packed)) nav_data_u;
+/**************************需要传到下板的底盘数据***************************/
+union 
+{
+    uint16_t packed_data[4];
+    struct __attribute__((packed))
+    {
+        uint8_t big_pitch_state : 8;
+        uint8_t reserved_1 : 8;
+        uint16_t imu_yaw : 16;
+        uint16_t nav_yaw : 16;
+        uint16_t INS_yaw : 16;
+    }single_data;
+} __attribute__((packed)) send_chassis_data3_u;
+
 
 /**
  * @description: 根据机器人血量和受伤类型判断是否受到弹丸击打，如果是那么进入受伤模式，维持3秒，期间如果持续受到击打，那么继续延长三秒受伤状态
@@ -94,9 +113,14 @@ void Send_Chassis_Task()
         nav_data_u.single_data.chassis_max_power = (Game_Robot_State.chassis_power_limit > 255) ? 255 : Game_Robot_State.chassis_power_limit;  //限制在0~(2^8-1)，一般不会超限
         nav_data_u.single_data.game_start = (Game_Status.game_progress == 4) ? 1 : 0;
 
+        send_chassis_data3_u.single_data.big_pitch_state = get_big_pitch_state();
+        send_chassis_data3_u.single_data.imu_yaw = float_to_uint(imu.yaw, IMU_YAW_MIN_ANGLE, IMU_YAW_MAX_ANGLE, 16);
+        send_chassis_data3_u.single_data.nav_yaw = float_to_uint(Find_Yaw_Min_Angle(NUC_Data_Receive.pass_tunnel_yaw_angle, imu.yaw), IMU_YAW_MIN_ANGLE, IMU_YAW_MAX_ANGLE, 16);
+        send_chassis_data3_u.single_data.INS_yaw = float_to_uint(INS.Yaw, IMU_YAW_MIN_ANGLE, IMU_YAW_MAX_ANGLE, 16);
+        
         Allocate_Can_Msg(nav_data_u.packed_data[0], nav_data_u.packed_data[1], nav_data_u.packed_data[2], nav_data_u.packed_data[3], CAN_GIMBAL_TO_CHASSIS_SECOND_CMD);
-        vTaskDelay(10);
-
-        // Allocate_Can_Msg(0, 0, 0, 0, CAN_GIMBAL_TO_CHASSIS_THIRD_CMD);
+        vTaskDelay(5);
+        Allocate_Can_Msg(send_chassis_data3_u.packed_data[0], send_chassis_data3_u.packed_data[1], send_chassis_data3_u.packed_data[2], send_chassis_data3_u.packed_data[3], CAN_GIMBAL_TO_CHASSIS_THIRD_CMD);
+        vTaskDelay(5);
     }
 }

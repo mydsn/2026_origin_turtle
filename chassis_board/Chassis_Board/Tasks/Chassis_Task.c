@@ -28,6 +28,7 @@ typedef enum
 {
 	FOLLOW_GIMBAL, // 底盘跟随云台移动模式
 	ROTATE,		   // 小陀螺移动模式
+	GIMBAL_FOLD_PROTECT, // 云台折叠保护模式
 	CHASSIS_SAFE   // 失能模式
 } chassis_mode_t;
 
@@ -55,19 +56,23 @@ typedef struct // 底盘控制参数结构体
 	bool_t need_restore_buffer_energy; // 是否需要恢复缓冲能量
 
 	chassis_mode_t chassis_mode;
+	chassis_mode_t chassis_mode_last;
 	chassis_max_power_mode_t chassis_max_power_mode;
-	pid_type_def chassis_follow_gimbal_pid;
+	pid_type_def chassis_follow_gimbal_nav_pid; // 底盘跟随云台模式下云台大yaw轴与底盘当前零点的夹角。单位：度
+	pid_type_def chassis_follow_gimbal_pid; // 底盘跟随云台模式下云台大yaw轴与底盘当前零点的夹角。单位：度
 	pid_type_def buffer_energy_pid; // 缓冲能量控制pid
 } chassis_control_t;
 /************************底盘控制模式表，在不同的底盘模式下设置对应底盘控制逻辑***************************/
 static void chassis_follow_gimbal_handler(void); // 底盘模式处理函数声明，使用函数名给函数指针赋值之前，该函数必须已经被声明
 static void chassis_rotate_handler(void);
+static void chassis_gimbal_fold_protect_handler(void);
 static void chassis_safe_handler(void);
 
 typedef void (*chassis_handler)(void); // 不同底盘模式对应的处理函数
 chassis_handler chassis_commands[] = {
 	[FOLLOW_GIMBAL] = chassis_follow_gimbal_handler,
 	[ROTATE] = chassis_rotate_handler,
+	[GIMBAL_FOLD_PROTECT] = chassis_gimbal_fold_protect_handler,
 	[CHASSIS_SAFE] = chassis_safe_handler};
 /********************************底盘任务其余结构体和枚举体***********************************/
 typedef enum // 导航时的底盘目标模式枚举体
@@ -107,6 +112,9 @@ power_limitor_t power_limitor =
 			}};
 chassis_speed_t chassis_target_speed = {0};
 nav_ctrl_t nav_ctrl = {0};
+big_pitch_state_t big_pitch_state = IS_TRANSFORM;
+float imu_yaw = 0;
+float INS_yaw = 0;
 /********************************其余底盘函数声明***********************************/
 static void Chassis_Motor_Pid_Init(void);
 static void Chassis_Data_Update(void);
@@ -129,6 +137,7 @@ static void Chassis_Motor_Pid_Init(void)
 {
 	const static fp32 wheel_motor_speed_pid[3] = {WHEEL_MOTOR_SPEED_PID_KP, WHEEL_MOTOR_SPEED_PID_KI, WHEEL_MOTOR_SPEED_PID_KD};
 	const static fp32 chassis_follow_gimbal_pid[3] = {CHASSIS_FOLLOW_GIMBAL_PID_KP, CHASSIS_FOLLOW_GIMBAL_PID_KI, CHASSIS_FOLLOW_GIMBAL_PID_KD};
+	const static fp32 chassis_follow_gimbal_nav_pid[3] = {CHASSIS_FOLLOW_GIMBAL_NAV_PID_KP, CHASSIS_FOLLOW_GIMBAL_NAV_PID_KI, CHASSIS_FOLLOW_GIMBAL_NAV_PID_KD};
 	const static fp32 buffer_energy_pid[3] = {BUFFER_ENERGY_PID_KP, BUFFER_ENERGY_PID_KI, BUFFER_ENERGY_PID_KD};
 
 	for (uint8_t i = 0; i < 4; i++)
@@ -141,6 +150,7 @@ static void Chassis_Motor_Pid_Init(void)
 		PID_init(&chassis_wheel_motor[i].speed_pid, PID_POSITION, wheel_motor_speed_pid, WHEEL_MOTOR_SPEED_PID_MAX_OUT, WHEEL_MOTOR_SPEED_PID_MAX_IOUT);
 	}
 	PID_init(&chassis_control.chassis_follow_gimbal_pid, PID_POSITION, chassis_follow_gimbal_pid, CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT, CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT);
+	PID_init(&chassis_control.chassis_follow_gimbal_nav_pid, PID_POSITION, chassis_follow_gimbal_nav_pid, CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT, CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT);
 	PID_init(&chassis_control.buffer_energy_pid, PID_POSITION, buffer_energy_pid, BUFFER_ENERGY_PID_MAX_OUT, BUFFER_ENERGY_PID_MAX_IOUT);
 }
 
@@ -165,6 +175,8 @@ static void Chassis_Data_Update(void)
 		chassis_wheel_motor[i].speed_now = toe_is_error(WHEEL_MOTOR_1_TOE + i) ? 0 : motor_measure_wheel[i].speed_rpm;
 		chassis_wheel_motor[i].speed_set_last = chassis_wheel_motor[i].speed_set;
 	}
+
+	chassis_control.chassis_mode_last = chassis_control.chassis_mode;
 }
 
 /**
@@ -174,23 +186,26 @@ static void Chassis_Data_Update(void)
 static void Chassis_Mode_Update(chassis_mode_t *mode)
 {
 	bool_t rc_ctrl_follow_gimbal = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.ch[4] < 2000 /*500*/) && (chassis_rc_ctrl.ch[4] > -2000 /*-500*/)); // 是否满足遥控器控制时底盘跟随云台模式，下面以此类推
-	bool_t big_pitch_fold_protect = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && chassis_rc_ctrl.s[0] == RC_SW_DOWN);
-	bool_t rc_ctrl_rotate = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && !rc_ctrl_follow_gimbal && !big_pitch_fold_protect);
+	bool_t chassis_align = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.s[0] == RC_SW_DOWN));
+	bool_t big_pitch_fold_protect = (big_pitch_state == FOLD);
+	bool_t rc_ctrl_rotate = ((chassis_rc_ctrl.s[1] == RC_SW_MID) && !rc_ctrl_follow_gimbal && !chassis_align);
 	bool_t rc_ctrl_safe = ((chassis_rc_ctrl.s[1] == RC_SW_DOWN) || toe_is_error(RC_TOE)) || toe_is_error(WHEEL_MOTOR_1_TOE) || toe_is_error(WHEEL_MOTOR_2_TOE) || toe_is_error(WHEEL_MOTOR_3_TOE) || toe_is_error(WHEEL_MOTOR_4_TOE);
 	bool_t nav_follow_gimbal = (chassis_rc_ctrl.s[1] == RC_SW_UP) && (nav_ctrl.chassis_target_mode == NAV_CHASSIS_FOLLOW_GIMBAL);			   // 是否满足导航模式下底盘跟随云台模式，下面以此类推
 	bool_t nav_rotate = ((chassis_rc_ctrl.s[1] == RC_SW_UP) && (nav_ctrl.chassis_target_mode == NAV_CHASSIS_ROTATE || toe_is_error(NAV_TOE))); // 上板导航数据没传下来就进陀螺模式
 
-    //debug
-    rc_ctrl_safe = 0;
 	if (rc_ctrl_safe)
 	{
 		*mode = CHASSIS_SAFE; // 失能模式的优先级最高，需要优先判断
+	}
+	else if (big_pitch_fold_protect)
+	{
+		*mode = GIMBAL_FOLD_PROTECT;
 	}
 	else if (rc_ctrl_rotate || nav_rotate)
 	{
 		*mode = ROTATE;
 	}
-	else if (rc_ctrl_follow_gimbal || nav_follow_gimbal || big_pitch_fold_protect)
+	else if (rc_ctrl_follow_gimbal || nav_follow_gimbal || chassis_align)
 	{
 		*mode = FOLLOW_GIMBAL;
 	}
@@ -376,8 +391,8 @@ static void Set_Chassis_VxVy(fp32 yaw_chassis_zero_rad, fp32 *chassis_vx, fp32 *
  */
 static void Set_FollowGimbal_Wz(fp32 follow_gimbal_angle, fp32 *wz)
 {
-	PID_calc(&chassis_control.chassis_follow_gimbal_pid, follow_gimbal_angle, 0);
-	*wz = -chassis_control.chassis_follow_gimbal_pid.out;
+		PID_calc(&chassis_control.chassis_follow_gimbal_pid, follow_gimbal_angle, 0);
+		*wz = -chassis_control.chassis_follow_gimbal_pid.out;
 }
 
 /**
@@ -482,19 +497,20 @@ static void Set_Rotate_Wz(fp32 *wz)
 static void chassis_follow_gimbal_handler(void)
 {
 	static fp32 chassis_follow_gimbal_zero_actual = CHASSIS_FOLLOW_GIMBAL_ZERO;
-	//if((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.s[0] != RC_SW_DOWN))
-	//{
+
+	if((chassis_rc_ctrl.s[1] == RC_SW_MID) && (chassis_rc_ctrl.s[0] != RC_SW_DOWN) && (big_pitch_state != IS_TRANSFORM))
+	{
 		if (my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) > 90.0f && my_fabsf(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual) < 270.0f) // 大yaw与当前零点差角大于90度，重新找零点
 		{
 			chassis_follow_gimbal_zero_actual = Find_Chassis_Follow_Gimbal_ZERO(DM_big_yaw_motor.pos);
 		}
 		chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - chassis_follow_gimbal_zero_actual); // 用于设置底盘跟随大yaw的角速度
 
-	//}
-	//else
-	//{
-	//	chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO); 
-	//}
+	}
+	else
+	{
+		chassis_control.chassis_follow_gimbal_angle = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO); 
+	}
 
 	chassis_control.chassis_gimbal_angle_rad = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_ZERO) * DEGREE_TO_RAD;
 
@@ -513,6 +529,28 @@ static void chassis_rotate_handler(void)
 
 	Set_Chassis_VxVy(chassis_control.chassis_gimbal_angle_rad, &chassis_target_speed.vx, &chassis_target_speed.vy);
 	Set_Rotate_Wz(&chassis_target_speed.wz);
+}
+
+/**
+ * @brief  云台折叠保护模式下的控制函数，在控制函数内将云台坐标系下的目标速度转化到底盘坐标系下
+ */
+static void chassis_gimbal_fold_protect_handler(void)
+{
+	static fp32 follow_angle;
+	if(chassis_control.chassis_mode_last != GIMBAL_FOLD_PROTECT)
+	{
+		follow_angle = INS_yaw;
+	}
+
+	//if((chassis_rc_ctrl.s[1] == RC_SW_UP) && (nav_ctrl.chassis_target_mode == NAV_CHASSIS_FOLLOW_GIMBAL))
+	//chassis_control.chassis_follow_gimbal_angle = Limit_To_180(nav_ctrl.pass_tunnel_yaw_angle - imu_yaw); 
+	//else
+	chassis_control.chassis_follow_gimbal_angle = Limit_To_180(follow_angle - INS_yaw); 
+
+	chassis_control.chassis_gimbal_angle_rad = Limit_To_180(DM_big_yaw_motor.pos - CHASSIS_FOLLOW_GIMBAL_ZERO) * DEGREE_TO_RAD;
+
+	Set_Chassis_VxVy(chassis_control.chassis_gimbal_angle_rad, &chassis_target_speed.vx, &chassis_target_speed.vy);
+	Set_FollowGimbal_Wz(chassis_control.chassis_follow_gimbal_angle, &chassis_target_speed.wz);
 }
 
 /**

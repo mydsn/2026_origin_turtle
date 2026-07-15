@@ -40,6 +40,7 @@ shoot_control_t shoot_control = {
 	.current_heat_without_referee = 0,
 	.dial_back_flag = 0
 };
+
 /*****************************************************************根据裁判系统发射数据进行弹速闭环********************************************************************************/
 #define DEBUG_MODE 1 // 日常调试1，比赛前改0
 
@@ -175,7 +176,7 @@ void Fric_Start_Update()
 	start_fric = ((rc_ctrl.rc.s[1] == RC_SW_UP) || ((rc_ctrl.rc.s[1] == RC_SW_MID) && (rc_ctrl.rc.s[0] == RC_SW_UP)));
 #endif
 
-	if (start_fric)
+	if (start_fric && get_big_pitch_state() == BIG_PITCH_STRETCH) //大pitch完成展开时才能开始转动摩擦轮
 	{
 		shoot_control.fric_start = TRUE;
 	}
@@ -190,7 +191,7 @@ void Fric_Start_Update()
  */
 void Fric_Ready_Update(void)
 {
-	if ((fric_motor[0].speed_now < -(shoot_control.fric_target_rpm - 300)) && (fric_motor[1].speed_now > shoot_control.fric_target_rpm - 300))
+	if ((fric_motor[1].speed_now < -(shoot_control.fric_target_rpm - 300)) && (fric_motor[0].speed_now > shoot_control.fric_target_rpm - 300))
 	{
 		shoot_control.fric_ready = TRUE;
 	}
@@ -202,8 +203,8 @@ void Fric_Motor_Current_Control(void)
 {
 	if (shoot_control.fric_start && !toe_is_error(DBUS_TOE))
 	{
-		fric_motor[0].speed_set = -shoot_control.fric_target_rpm;
-		fric_motor[1].speed_set = shoot_control.fric_target_rpm;
+		fric_motor[0].speed_set = shoot_control.fric_target_rpm;
+		fric_motor[1].speed_set = -shoot_control.fric_target_rpm;
 	}
 	else
 	{
@@ -457,6 +458,7 @@ void Shoot_Task(void const *argument)
 
 	while (1)
 	{
+		static uint8_t cnt = 1;
 
 		Shoot_Motor_Data_Update();
 		Fric_Start_Update();
@@ -474,11 +476,14 @@ void Shoot_Task(void const *argument)
 		Fric_Motor_Current_Control();
 		Dial_Motor_Control();
 
-		Allocate_Can_Msg(0, 0, 0, 0, CAN_FRIC_CMD);//fric_motor[1].give_current fric_motor[0].give_current
+		Allocate_Can_Msg(fric_motor[0].give_current, fric_motor[1].give_current, 0, 0, CAN_FRIC_CMD);
 		Allocate_Can_Msg(LK_MOTOR_TORQUE_CONTROL_CMD_ID, 0, LK_dial_motor.give_current, 0, CAN_DIAL_CMD);
+		vTaskDelay(2);
 		// Vofa_Send_Data4(shoot_control.current_heat_without_referee*(-100), motor_measure_fric[0].given_current, motor_measure_fric[1].given_current, 0);
+		//if(cnt % 2 ==0)
+		//Allocate_Can_Msg(LK_MOTOR_READ_ERROR_CMD_ID, 0, 0, 0, CAN_DIAL_CMD);
 
-
-		vTaskDelay(4);
+		cnt == 120 ? cnt = 1 : cnt++; // div等于2,3,4,5的最小公倍数时重置
+		vTaskDelay(2);
 	}
 }

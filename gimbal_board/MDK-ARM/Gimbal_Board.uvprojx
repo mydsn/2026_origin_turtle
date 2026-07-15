@@ -699,14 +699,14 @@
           <GroupName>Tasks</GroupName>
           <Files>
             <File>
-              <FileName>detect_task.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\Gimbal_Board\Tasks\detect_task.c</FilePath>
-            </File>
-            <File>
               <FileName>LED_Task.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\Gimbal_Board\Tasks\LED_Task.c</FilePath>
+            </File>
+            <File>
+              <FileName>detect_task.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\Gimbal_Board\Tasks\detect_task.c</FilePath>
             </File>
             <File>
               <FileName>referee_usart_task.c</FileName>

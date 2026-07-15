@@ -30,6 +30,8 @@
 
 #define DIAL_BACK_CURRENT 1500.0f //卡弹时拨弹盘反转电流
 
+#define BIG_PITCH_STRETCH 2 //大pitch展开状态,对应get_big_pitch_state()的输出协议
+
 void Shoot_Task(void const *argument);
 
 #endif

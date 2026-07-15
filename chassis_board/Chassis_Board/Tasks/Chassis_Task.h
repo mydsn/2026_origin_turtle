@@ -25,12 +25,12 @@
 #define MOTOR_DISTANCE_LENGTH 0.41f // 底盘较长的轮距
 #define WHEEL_RADIUS 0.06f  //轮半径
 #define MOTOR_REDUCTION_RATIO 13.72f  // 轮电机减速比
-#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   15.81f		//底盘跟随云台时的后零点，单位：度
-#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	282.28f 	// 底盘跟随云台时的右零? 48.52
-#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   192.28f	 	// 底盘跟随云台时的左零点?
-#define CHASSIS_FOLLOW_GIMBAL_ZERO		    102.28f   // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 79.70 113 155 86
+#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   200.04f		//底盘跟随云台时的后零点，单位：度
+#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	290.04f 	// 底盘跟随云台时的右零? 48.52
+#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   20.04f	 	// 底盘跟随云台时的左零点?
+#define CHASSIS_FOLLOW_GIMBAL_ZERO		   110.04f    // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 295.04 195
 
-#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     139.98f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
+#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     335.19f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
 
 //小陀螺相关参数
 #define ROTATE_WZ_MAX 12.0  // 小陀螺正向速度,最高速，单位：rad/s
@@ -45,18 +45,22 @@
 #define NAV_MAX_SPEED (4.0f * M_PER_SEC_TO_RPM)   // 导航模式下底盘最大速度，单位m/s * (m/s转rpm)
 
 //底盘控制参数（pid,前馈）
-#define WHEEL_MOTOR_SPEED_PID_KP 10.5f
-#define WHEEL_MOTOR_SPEED_PID_KI 0.002f
+#define WHEEL_MOTOR_SPEED_PID_KP 10.0f      
+#define WHEEL_MOTOR_SPEED_PID_KI 0.002f     
 #define WHEEL_MOTOR_SPEED_PID_KD 0.0f
 #define WHEEL_MOTOR_SPEED_PID_MAX_OUT 16000.0f
-#define WHEEL_MOTOR_SPEED_PID_MAX_IOUT 1000.0f
-#define WHEEL_MOTOR_CURRENT_FF 2.0f // 轮电机电流前馈系数
+#define WHEEL_MOTOR_SPEED_PID_MAX_IOUT 0.0f//1000.0f
+#define WHEEL_MOTOR_CURRENT_FF 0.5f // 轮电机电流前馈系数
 
 #define CHASSIS_FOLLOW_GIMBAL_PID_KP 280.0f//90.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_KI 0.0005f
-#define CHASSIS_FOLLOW_GIMBAL_PID_KD 180.0f//80.0f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KD 120.0f//80.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT 20000.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT 450.0f
+
+#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KP 400.0f
+#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KI 0.0005f
+#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KD 230.0f
 
 #define BUFFER_ENERGY_PID_KP 2.5f
 #define BUFFER_ENERGY_PID_KI 0.02f
@@ -75,10 +79,20 @@ typedef struct // 上板传下来的导航相关数据
     uint8_t referee_power_limit;
     uint8_t total_ernergy_remain;
     uint8_t game_start;
+    float pass_tunnel_yaw_angle;
 } nav_ctrl_t;
 
-extern nav_ctrl_t nav_ctrl;
+typedef enum
+{
+	IS_TRANSFORM = 0,	// 是否正在转换大pitch状态
+    FOLD,    		// 大pitch完成折叠
+    STRETCH,       	// 大pitch完成展开
+} big_pitch_state_t;
 
+extern nav_ctrl_t nav_ctrl;
+extern big_pitch_state_t big_pitch_state;
+extern float imu_yaw;
+extern float INS_yaw;
 
 /************************全向轮麦轮布局索引***************************/
 typedef enum

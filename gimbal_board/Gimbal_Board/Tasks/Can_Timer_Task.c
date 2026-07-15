@@ -8,6 +8,7 @@
 #include "bsp_can_gimbal.h"
 #include "timers.h"
 #include "bsp_DMIMU.h"
+#include "detect_task.h"
 
 TimerHandle_t CAN1_Timer_Handle; // 周期定时器句柄
 TimerHandle_t CAN2_Timer_Handle; // 周期定时器句柄
@@ -62,7 +63,13 @@ void CAN2_Timer_Callback(TimerHandle_t xTimer)
 
 void DM_IMU_Timer_Callback(TimerHandle_t xTimer)
 {
+    static uint8_t cnt = 1;
     //imu_request_gyro();
+    if (toe_is_error(DM_IMU_TOE) && cnt == 1)
+    {
+        imu_reboot();
+    }
+
     uint32_t send_mail_box;
     
     if (HAL_CAN_AddTxMessage(&hcan2, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box) != HAL_OK)
@@ -72,6 +79,8 @@ void DM_IMU_Timer_Callback(TimerHandle_t xTimer)
             HAL_CAN_AddTxMessage(&hcan2, &small_pitch_send_msg.tx_header, small_pitch_send_msg.data, &send_mail_box);
         }
     }
+
+    cnt > 253 ? cnt = 1 : cnt++;
 }
 
 void DM_BIG_YAW_Timer_Callback(TimerHandle_t xTimer)
@@ -120,7 +129,7 @@ void Create_Can_Send_Timers(void)
 
     // 创建达妙imu can发送定时器
     DM_IMU_Timer_Handle = xTimerCreate((const char *)"DM_IMU_Timer",
-                                     (TickType_t)TIME_STAMP_4MS,                    // 4ms
+                                     (TickType_t)TIME_STAMP_2MS,                    // 4ms
                                      (UBaseType_t)pdTRUE,                           // 周期执行
                                      (void *)1,                                  
                                      (TimerCallbackFunction_t)DM_IMU_Timer_Callback); // 回调函数
@@ -133,7 +142,7 @@ void Create_Can_Send_Timers(void)
 
     // 创建达妙大yaw can发送定时器
     DM_BIG_YAW_Timer_Handle = xTimerCreate((const char *)"DM_BIG_YAW_Timer",
-                                     (TickType_t)TIME_STAMP_4MS,                    // 4ms
+                                     (TickType_t)TIME_STAMP_1MS,                    // 1ms
                                      (UBaseType_t)pdTRUE,                           // 周期执行
                                      (void *)0,                                  
                                      (TimerCallbackFunction_t)DM_BIG_YAW_Timer_Callback); // 回调函数

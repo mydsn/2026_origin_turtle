@@ -232,6 +232,14 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             detect_hook(NAV_TOE);
             break;
         }
+        case GIMBAL_TO_CHASSIS_THIRD_RecID:
+        {
+            big_pitch_state = (big_pitch_state_t)(rx_data[1]);
+            imu_yaw = uint_to_float((rx_data[2] << 8) | rx_data[3], -180.0f, 180.0f, 16.0f);
+            nav_ctrl.pass_tunnel_yaw_angle = uint_to_float((rx_data[4] << 8) | rx_data[5], -180.0f, 180.0f, 16.0f);
+            INS_yaw = uint_to_float((rx_data[6] << 8) | rx_data[7], -180.0f, 180.0f, 16.0f);
+            break;
+        }
 
         }
     }
