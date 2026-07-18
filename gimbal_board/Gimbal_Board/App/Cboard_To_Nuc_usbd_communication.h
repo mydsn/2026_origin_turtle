@@ -77,7 +77,6 @@ typedef struct
 	uint16_t ally_outpost_HP;
 	uint16_t ally_base_HP;
 	uint32_t rfid_status;
-	uint32_t event_data;
 	bool_t defend_fortress;		 // 是否要回防入侵我方堡垒的敌人，1堡垒有人，0堡垒没人
 	bool_t outpost_alive; //是否进攻前哨站，若敌方前哨站存活则置1
 	uint8_t catch_hero; //抓英雄,如果要抓则发送目标区域代号

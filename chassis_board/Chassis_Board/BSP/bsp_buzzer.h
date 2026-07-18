@@ -4,6 +4,8 @@
 
 void buzzer_play_mao(void);
 void buzzer_play_eva(void);
+void buzzer_play_goldenhour(void);
+void buzzer_play_unknown(void);
 
 
 #endif

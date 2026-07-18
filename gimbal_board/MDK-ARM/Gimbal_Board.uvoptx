@@ -315,6 +315,11 @@
           <WinNumber>1</WinNumber>
           <ItemText>Referee_Data_Transmit,0x0A</ItemText>
         </Ww>
+        <Ww>
+          <count>32</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>Game_Robot_State,0x0A</ItemText>
+        </Ww>
       </WatchWindow1>
       <WatchWindow2>
         <Ww>

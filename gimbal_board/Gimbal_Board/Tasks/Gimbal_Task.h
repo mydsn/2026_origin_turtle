@@ -17,8 +17,8 @@
 #define PITCH_MOTOR_GRAVITY_STATIC_COMPENSATE (0) // 用于补偿重力，pitch轴质心与转轴的连线与地面平行时抵消重力所需的力矩，单位是发给6020电机的目标电流
 #define PITCH_CENTROID_OFFSET_ANGLE 0.0f // 补偿pitch的INS_angle
 /****************************************小yaw重力补偿参数*******************************************************/
-#define SMALL_YAW_MOTOR_GRAVITY_STATIC_COMPENSATE (3919) // 用于补偿重力，yaw轴质心与转轴的连线与地面平行时抵消重力所需的力矩，单位是发给6020电机的目标电流
-#define SMALL_YAW_ROLL_CENTROID_OFFSET_ANGLE -2.0f // 补偿yaw的roll  20.5 1500
+#define SMALL_YAW_MOTOR_GRAVITY_STATIC_COMPENSATE (4050) // 用于补偿重力，yaw轴质心与转轴的连线与地面平行时抵消重力所需的力矩，单位是发给6020电机的目标电流
+#define SMALL_YAW_ROLL_CENTROID_OFFSET_ANGLE 0.0f // 补偿yaw的roll  20.5 1500
 /**************************************************PID,前馈系数************************************************************************/
 #define BIG_YAW_MOTOR_SPEED_PID_KP 0.07f
 #define BIG_YAW_MOTOR_SPEED_PID_KI 0.0002f // 80.0f
@@ -108,9 +108,9 @@
 #define SMALL_YAW_NAV_SEEK_ECD_MIN 3858 //导航索敌模式搜索角度最小值，为小yaw电机编码器值减去8192（跟安装位置有关，索敌时电机活动范围越过编码器零点了）
 #define SMALL_YAW_NAV_SEEK_STEP 0.16 //导航索敌模式下小yaw轴每次调整的角度步进，单位：度
 
-#define PITCH_ECD_ANGLE_MAX (500 * GM6020_ENC_TO_DEGREE) // pitch轴机械限位最大角度，用编码器值标定 650
-#define PITCH_ECD_ANGLE_MIN (3600 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定 3441
-#define PITCH_MACHINE_UP_LIMIT (3441 * GM6020_ENC_TO_DEGREE) //机械上限位
+#define PITCH_ECD_ANGLE_MAX (4641 * GM6020_ENC_TO_DEGREE) // pitch轴机械限位最大角度，用编码器值标定 4791
+#define PITCH_ECD_ANGLE_MIN (7675 * GM6020_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定 7475
+#define PITCH_MACHINE_UP_LIMIT (7475 * GM6020_ENC_TO_DEGREE) //机械上限位
 //#define PITCH_ECD_ANGLE_MAX (MF6015_ECD_ANGLE_MAX * MF6015_ENC_TO_DEGREE) // pitch轴电子限位最大角度，用编码器值标定
 //#define PITCH_ECD_ANGLE_MIN (MF6015_ECD_ANGLE_MIN * MF6015_ENC_TO_DEGREE) // pitch轴电子限位最小角度，用编码器值标定
 

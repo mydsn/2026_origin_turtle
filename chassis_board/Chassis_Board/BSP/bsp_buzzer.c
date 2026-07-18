@@ -52,6 +52,7 @@ static Melody_TypeDef melody_mao[] = {
     {452, 267, 20000},
     {152, 69, 20000},
 };
+
 void buzzer_on(uint16_t freq, uint16_t pwm)
 {
     uint16_t psc = (TIM_CLK / (freq * TIM4_ARR)) - 1;
@@ -89,3 +90,4 @@ void buzzer_play_mao(void)
 {
     buzzer_play(melody_mao);
 }
+

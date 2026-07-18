@@ -157,7 +157,6 @@ void NUC_USBD_Tx(uint8_t cmdid)
 		Referee_Data_Transmit.ally_outpost_HP = Game_Robot_HP.ally_outpost_HP;
 		Referee_Data_Transmit.ally_base_HP = Game_Robot_HP.ally_base_HP;
 		Referee_Data_Transmit.rfid_status = RFID_Status.rfid_status;
-		Referee_Data_Transmit.event_data = Event_Data.event_type;
 		Referee_Data_Transmit.defend_fortress = Radar_To_Sentry_Data.defend_fortress;
 		Referee_Data_Transmit.outpost_alive = Radar_To_Sentry_Data.outpost_alive;
 		Referee_Data_Transmit.catch_hero = 0;

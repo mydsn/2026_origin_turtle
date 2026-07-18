@@ -93,6 +93,9 @@ extern "C"
 #define ATTACK_MODE 1 // 进攻
 #define DEFENSE_MODE 2 // 防御
 #define MOVE_MODE 3  // 移动
+#define ATTACK_STRENGTH_MODE 4 // 强化进攻
+#define DEFENSE_STRENGTH_MODE 5 // 强化防御
+#define MOVE_STRENGTH_MODE 6 // 强化移动姿态
 
 /* 飞镖信息 */
 #define Dart_State_Open 0	  // 飞镖闸门开启
@@ -125,9 +128,9 @@ extern "C"
 
 	/* 雷达,哨兵自主决策cmdID */
 #define SEND_TO_LIDAR 0x0202
-#define SENTRY_AUTO_SEND 0x0120
-#define LIDAR_AUTO_SEND 0x0121
-
+#define SENTRY_AUTO_SEND 0x0120 //哨兵自主决策指令的cmd_id
+#define DRONE_TO_SENTRY_DATA_CMD_ID 0x0201 // 无人机发给哨兵的数据cmd_id
+#define RADAR_TO_SENTRY_DATA_CMD_ID 0x0202 // 雷达发给哨兵的数据cmd_id
 /* UI删除操作 */
 #define UI_Delete_Invalid 0 // 空操作
 #define UI_Delete_Layer 1	// 删除图层
@@ -182,16 +185,31 @@ extern "C"
 		uint16_t ally_2_robot_HP; 
 		uint16_t ally_3_robot_HP;  
 		uint16_t ally_4_robot_HP; 
-		uint16_t reserved; 
+		int16_t damage_difference; 
 		uint16_t ally_7_robot_HP; 
 		uint16_t ally_outpost_HP; 
-		uint16_t ally_base_HP; 
+		uint16_t ally_base_HP;
+		uint16_t enemy_outpost_HP;
+		uint16_t enemy_base_HP;
 	} ext_game_robot_HP_t;
 
 	/* 0x010X --------------------------------------------------------------------*/
 	typedef __packed struct // 0x0101 场地事件数据
 	{
-		uint32_t event_type;
+		uint8_t ally_supply_occupy_UC : 1;
+		uint8_t reserved_1 : 1;
+		uint8_t ally_supply_occupy_UL : 1;
+		uint8_t small_power_rune_state : 2;
+		uint8_t big_power_rune_state : 2;
+		uint8_t ally_central_highland_state : 2;
+		uint8_t ally_trapezoidal_highland_state : 2;
+		uint16_t dart_final_time : 9;
+		uint8_t dart_final_type : 3;
+		uint8_t central_state : 2;
+		uint8_t fortress_state : 2;
+		uint8_t ally_outpost_gainpoint_state : 2;
+		uint8_t ally_base_gainpoint_state : 2;
+		uint8_t reserved_2 : 1;
 	} ext_event_data_t;
 
 	typedef __packed struct // 0x0104 裁判警告信息
@@ -217,6 +235,7 @@ extern "C"
 		uint16_t shooter_barrel_cooling_value;
 		uint16_t shooter_barrel_heat_limit;
 		uint16_t chassis_power_limit;
+		float bullet_speed_limit;
 		uint8_t power_management_gimbal_output : 1;
 		uint8_t power_management_chassis_output : 1;
 		uint8_t power_management_shooter_output : 1;
@@ -242,7 +261,7 @@ extern "C"
 	typedef __packed struct // 0x0204 机器人增益
 	{
 		uint8_t recovery_buff;
-		uint8_t cooling_buff;
+		uint16_t cooling_buff;
 		uint8_t defence_buff;
 		uint8_t vulnerability_buff;
 		uint16_t attack_buff;
@@ -318,7 +337,16 @@ extern "C"
 		uint16_t remaining_17mm_bullet : 11;  // bit1-11: 队伍17mm剩余可兑换发弹量
 		uint16_t sentry_mode : 2;			  // bit12-13: 哨兵当前姿态
 		uint16_t can_activate_power_rune : 1; // bit14: 能量机关是否可激活
-		uint16_t reserved_2 : 1;				  // bit15: 保留位
+		uint16_t is_strengthen_mode : 1;				  // bit15: 哨兵当前姿态是否为强化姿态
+	
+		uint8_t strengthen_attack_remaining_time; 	// bit0-7: 哨兵进攻姿态弱化前剩余可持续时长（单位秒，下同）
+		uint8_t strengthen_defense_remaining_time; 	// bit8-15: 哨兵防御姿态弱化前剩余可持续时长
+		uint8_t strengthen_move_remaining_time; 	// bit16-23: 哨兵移动姿态弱化前剩余可持续时长
+		uint8_t reserved_2;				  			// bit24-31: 保留位
+		uint8_t can_strengthen_attack_time; 		// bit32-39: 哨兵强化进攻姿态剩余可持续时长 
+		uint8_t can_strengthen_defense_time; 		// bit40-47: 哨兵强化防御姿态剩余可持续时长 
+		uint8_t can_strengthen_move_time; 			// bit48-55: 哨兵强化移动姿态剩余可持续时长 
+		uint8_t reserved_3;				  			// bit56-63: 保留位
 	} ext_sentry_info_t;
 
 	typedef __packed struct //0x020E 雷达相关信息
@@ -327,7 +355,8 @@ extern "C"
 	} radar_info_t; 
 
 	/* 0x030X --------------------------------------------------------------------*/
-	typedef __packed struct // 0x0301 机器人间通信结构体，包括数据头和数据,2025赛季数据来源为雷达
+
+	typedef __packed struct // 0x0301 机器人间通信结构体，雷达发给哨兵的数据
 	{
 		uint16_t data_cmd_id;
 		uint16_t sender_ID;
@@ -339,8 +368,18 @@ extern "C"
 		uint8_t catch_hero;		   // 抓英雄,如果要抓则发送目标区域代号
 		uint8_t catch_engineer;	   // 抓工程,如果要抓则发送目标区域代号,想上中央高地就发1，兑矿无敌发2
 		uint8_t bumpy_exist_enemy; // 1有人0没人，只管我方半场
-		uint8_t enemy_base_flower; // 1基地开花，0基地未开花 
+		uint8_t enemy_base_flower; // 1基地开花，0基地未开花
 	} ext_radar_to_sentry_data_t;
+
+	typedef __packed struct // 0x0301 机器人间通信结构体，无人机发给哨兵的数据
+	{
+		uint16_t data_cmd_id;
+		uint16_t sender_ID;
+		uint16_t receiver_ID;
+
+		//无人机发给哨兵的数据
+		uint8_t need_enable_power_rune; // 1需要使能量机关进入正在激活状态，0不需要使能量机关进入正在激活状态
+	} ext_drone_to_sentry_data_t;
 
 	typedef __packed struct // 0x0301 机器人间通信 头结构体
 	{
@@ -355,13 +394,14 @@ extern "C"
 			uint32_t ensure_revive_now : 1; // 是否确认兑换立即复活
 			uint32_t buy_bullet_num : 11;	// 将要兑换的发弹量值，开局为 0，修改此值后，哨兵在补血点即可兑换允许发弹量,此值的变化需要单调递增
 			uint32_t remote_buy_bullet_request_num : 4; // 哨兵远程兑换发弹量的请求次数,开局为 0，修改此值即可请求远程兑换发弹量
-			uint32_t remote_buy_blood_request_num : 4; // 哨兵远程兑换血量的请求次数,开局为 0，修改此值即可请求远程兑换血量
-			uint32_t change_sentry_mode : 2;		   // 哨兵修改当前姿态指令，1 为进攻姿态，2 为防御姿态，3 为移动姿态，默认为 3；修改此值即可改变 哨兵姿态
-			uint32_t enable_power_rune : 1;			   // 哨兵机器人是否确认使能量机关进入正在激活状态，1 为确认。默认为 0。
+			uint32_t remote_buy_blood_request_num : 4; 	// 哨兵远程兑换血量的请求次数,开局为 0，修改此值即可请求远程兑换血量
+			uint32_t change_sentry_mode : 2;		   	// 哨兵修改当前姿态指令，1为进攻姿态,2为防御姿态,3为移动姿态，
+													   	//4为强化进攻姿态，5为强化防御姿态，6为强化移动姿态。默认为3；修改此值即可改变哨兵姿态。 
+			uint32_t enable_power_rune : 1;			   	// 哨兵机器人是否确认使能量机关进入正在激活状态，1 为确认。默认为 0。
 			uint32_t reserved : 8; 
 	} sentry_cmd_t;
 
-	typedef __packed struct // 0x0301 机器人间通信 哨兵与其他机器人通信指令，此为发送结构体（2025赛季为发送给雷达）
+	typedef __packed struct // 0x0301 机器人间通信 哨兵与其他机器人通信指令，此为发送结构体（2025赛季为发送给雷达，2026赛季未使用）
 	{
 		uint16_t bullet_remaining_num; // 哨兵剩余发弹量
 		uint8_t reach_enemy_hero;	   // 哨兵是否到达抓英雄的目标点位
@@ -526,6 +566,7 @@ extern "C"
 
 	/* 0x030X */
 	extern ext_radar_to_sentry_data_t Radar_To_Sentry_Data;
+	extern ext_drone_to_sentry_data_t Drone_To_Sentry_Data;
 	extern ext_robot_command_t Robot_Command;
 	extern ext_client_map_command_t Client_Map_Command;
 
@@ -546,8 +587,7 @@ extern "C"
 	void Referee_UnpackFifoData(unpack_data_t *p_obj, fifo_s_t *referee_fifo);
 	void Referee_SolveFifoData(uint8_t *frame);
 
-	void Sentry_PushUp_Cmd_Ensure_Revive(Sentry_Auto_Cmd_Send_t *Sentry_Auto_Cmd, uint8_t RobotID);
-	void Sentry_PushUp_Cmd_Change_Mode(Sentry_Auto_Cmd_Send_t *Sentry_Auto_Cmd, uint8_t RobotID);
+	void Sentry_PushUp_Cmd(Sentry_Auto_Cmd_Send_t *Sentry_Auto_Cmd, uint8_t RobotID);
 
 	void Sentry_To_Lidar_Cmd(Sentry_Interactive_With_Liadr_t *Sentry_Interactive_With_Lidar_Cmd, uint8_t RobotID);
 

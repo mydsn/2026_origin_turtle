@@ -116,6 +116,7 @@ int main(void)
   HAL_TIM_PWM_Start(&htim10, TIM_CHANNEL_1); // 用于对陀螺仪进行恒温处理
   HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_3); // 蜂鸣器pwm
   //buzzer_play_eva();
+  buzzer_play_mao();
   HAL_TIM_PWM_Stop(&htim4, TIM_CHANNEL_3); // 用完蜂鸣器就关掉省资源
   /***************CAN初始化*****************/
   Create_Can_Send_Queues(); // 创建can发送队列

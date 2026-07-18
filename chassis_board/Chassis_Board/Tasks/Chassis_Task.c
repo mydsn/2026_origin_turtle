@@ -21,8 +21,8 @@
 #include "Can_Timer_Task.h"
 #include "Chassis_Power_Limitor.h"
 
-#define HAVE_REFEREE_SYSTEM 0 // 哨兵当前是否安装裁判系统
-#define COMPETE_MODE 0		  // 是否比赛模式
+#define HAVE_REFEREE_SYSTEM 1 // 哨兵当前是否安装裁判系统
+#define COMPETE_MODE 1		  // 是否比赛模式
 /*******************************底盘控制相关结构体和枚举体***********************************/
 typedef enum
 {
@@ -468,7 +468,7 @@ static void Set_Rotate_Wz(fp32 *wz)
 				break;
 
 			case NAV_ROTATE_UPHILL:
-				target_wz = ROTATE_WZ_MIN * RAD_PER_SEC_TO_RPM; // 上坡状态下不转陀螺，且优先级最高
+				target_wz = ROTATE_WZ_LOW * RAD_PER_SEC_TO_RPM; // 上坡状态下不转陀螺，且优先级最高
 				ramp_coeff = 0.2f;
 				break;
 
