@@ -65,7 +65,7 @@ void DM_IMU_Timer_Callback(TimerHandle_t xTimer)
 {
     static uint8_t cnt = 1;
     //imu_request_gyro();
-    if (toe_is_error(DM_IMU_TOE) && cnt == 1)
+    if ((toe_is_error(DM_IMU_GYRO_TOE) || toe_is_error(DM_IMU_ACCEL_TOE) || toe_is_error(DM_IMU_ANGLE_TOE) || toe_is_error(DM_IMU_Q_TOE)) && cnt == 1)
     {
         imu_reboot();
     }

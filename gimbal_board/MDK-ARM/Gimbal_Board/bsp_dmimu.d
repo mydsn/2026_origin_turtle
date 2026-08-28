@@ -57,3 +57,5 @@ gimbal_board\bsp_dmimu.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/sem
 gimbal_board\bsp_dmimu.o: ../Middlewares/Third_Party/FreeRTOS/Source/include/event_groups.h
 gimbal_board\bsp_dmimu.o: D:\MDK-ARM\core\ARM\ARMCC\Bin\..\include\string.h
 gimbal_board\bsp_dmimu.o: ../Gimbal_Board/support/user_common_lib.h
+gimbal_board\bsp_dmimu.o: ../Gimbal_Board/Tasks/detect_task.h
+gimbal_board\bsp_dmimu.o: ../Gimbal_Board/App/struct_typedef.h

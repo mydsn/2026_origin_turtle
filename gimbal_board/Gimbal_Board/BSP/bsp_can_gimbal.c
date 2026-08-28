@@ -28,8 +28,8 @@
 #define V_MAX 45.0f
 #define T_MIN -15.0f
 #define T_MAX 15.0f
-#define P_MIN -12.56637f
-#define P_MAX 12.56637f
+#define P_MIN -12.5664f
+#define P_MAX 12.5664f
 /************************************************全局变量*******************************/
 CAN_RxHeaderTypeDef rx_header; // debug用，看can接收正不正常
 // int32_t trans_freq = 0; // can发送定时器的中断回调函数每秒执行次数，配合dwt使用
@@ -249,8 +249,15 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         }
         case DIAL_RecID:
         {
-            get_motor_measure_LK(&motor_measure_dial, rx_data);
-            detect_hook(DIAL_MOTOR_TOE);
+            if(rx_data[0] == LK_MOTOR_TORQUE_CONTROL_CMD_ID)
+            {
+                get_motor_measure_LK(&motor_measure_dial, rx_data);
+                detect_hook(DIAL_MOTOR_TOE);
+            }
+            else if(rx_data[0] == LK_MOTOR_READ_ERROR_CMD_ID)
+            {
+                LK_dial_motor.errorState = rx_data[7];
+            }
 //            if (trans == 1)
 //            {
 //                can_rec_cnt[1]++;
@@ -272,7 +279,6 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         case BIG_YAW_DMIMU_RecID:
         {
             IMU_UpdateData(rx_data);
-            detect_hook(DM_IMU_TOE);
 
 //            if (trans == 1)
 //            {
@@ -505,5 +511,20 @@ void Ctrl_DM_BigPitch(float _pos, float _vel, float _KP, float _KD, float _torq)
     data4 = ((kd_tmp & 0x0F) << 12) | tor_tmp;
 
     Allocate_Can_Msg(data1, data2, data3, data4, CAN_BIG_PITCH_CMD);
+}
+
+void LK_Stop(uint8_t id)
+{
+    Allocate_Can_Msg(LK_MOTOR_STOP_CMD_ID, 0, 0, 0, id);
+}
+
+void LK_Clear_Error(uint8_t id)
+{
+    Allocate_Can_Msg(LK_MOTOR_CLEAR_ERROR_CMD_ID, 0, 0, 0, id);
+}
+
+void LK_Run(uint8_t id)
+{
+    Allocate_Can_Msg(LK_MOTOR_RUN_CMD_ID, 0, 0, 0, id);
 }
 

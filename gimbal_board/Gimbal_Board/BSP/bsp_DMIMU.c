@@ -1,6 +1,7 @@
 #include "bsp_DMIMU.h"
 #include "string.h"
 #include "user_common_lib.h"
+#include "detect_task.h"
 // ========================== ≥ı ºªØimu ==========================
 imu_t imu;
 void imu_can_init(uint8_t can_trans_id, uint8_t can_rec_id, CAN_HandleTypeDef *hcan)
@@ -174,15 +175,19 @@ void IMU_UpdateData(uint8_t *pData)
 	{
 	case 1:
 		IMU_UpdateAccel(pData);
+		detect_hook(DM_IMU_ACCEL_TOE);
 		break;
 	case 2:
 		IMU_UpdateGyro(pData);
+		detect_hook(DM_IMU_GYRO_TOE);
 		break;
 	case 3:
 		IMU_UpdateEuler(pData);
+		detect_hook(DM_IMU_ANGLE_TOE);
 		break;
 	case 4:
 		IMU_UpdateQuaternion(pData);
+		detect_hook(DM_IMU_Q_TOE);
 		break;
 	}
 }

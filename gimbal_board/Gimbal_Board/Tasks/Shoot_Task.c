@@ -35,7 +35,7 @@ shoot_control_t shoot_control = {
 	.fric_ready = FALSE,
 	.fric_start = FALSE,
 	.dial_over_temperatue = FALSE,
-	.fric_target_rpm = 5950,
+	.fric_target_rpm = 5550,
 	.cooling_limit_cnt = 0,
 	.current_heat_without_referee = 0,
 	.dial_back_flag = 0
@@ -176,7 +176,7 @@ void Fric_Start_Update()
 	start_fric = ((rc_ctrl.rc.s[1] == RC_SW_UP) || ((rc_ctrl.rc.s[1] == RC_SW_MID) && (rc_ctrl.rc.s[0] == RC_SW_UP)));
 #endif
 
-	if (start_fric && get_big_pitch_state() == BIG_PITCH_STRETCH) //大pitch完成展开时才能开始转动摩擦轮
+	if (start_fric && get_big_pitch_state() == BIG_PITCH_STRETCH && !toe_is_error(FRIC_MOTOR_0_TOE) && !toe_is_error(FRIC_MOTOR_1_TOE)) //大pitch完成展开时才能开始转动摩擦轮
 	{
 		shoot_control.fric_start = TRUE;
 	}
@@ -240,7 +240,7 @@ float Get_Current_Heat(void)
 
 	static shoot_step_e shoot_state = SHOOT_STEP_READY;
 	// 获取摩擦轮反馈电流
-	float current_0 = -(float)fric_motor[0].given_current; //使用体质好的摩擦轮作为状态监测对象
+	float current_0 = my_fabsf((float)fric_motor[0].given_current); //使用体质好的摩擦轮作为状态监测对象
 	// 定义判断阈值
 	const float CURRENT_MAX_THRESHOLD = 5500.0f;	// 摩擦轮反馈电流绝对值最大阈值 (可根据实际情况调整)
 	const float CURRENT_MIN_THRESHOLD = 1500.0f;    // 摩擦轮反馈电流绝对值最小阈值 (可根据实际情况调整)
@@ -358,7 +358,7 @@ void Dial_Speed_Set(fp32 *dial_speed)
 #if HAVE_REFEREE_SYSTEM
 	if ((rc_ctrl.rc.s[1] == RC_SW_UP || (NUC_Data_Receive.small_yaw_aim != 0) || (rc_ctrl.rc.s[1] == RC_SW_MID && rc_ctrl.rc.s[0] == RC_SW_UP)) && Game_Robot_State.power_management_shooter_output == 0x01) // 判断是否要进行热量保护,快超热量了就把拨弹盘目标速度定为0一段时间
 	{
-		if ((shoot_control.current_heat_without_referee >= (Game_Robot_State.shooter_barrel_heat_limit - 10)))
+		if ((shoot_control.current_heat_without_referee >= (Game_Robot_State.shooter_barrel_heat_limit - 20)))
 		{
 			shoot_control.need_limit_heat = 1;
 		}
@@ -451,6 +451,51 @@ void Dial_Motor_Control(void)
 	LK_dial_motor.give_current = LK_dial_motor.speed_pid.out;
 }
 
+void auto_re_enable_shooter(void)
+{
+	static uint8_t Referee_Shooter_Power_flag_last = 0;
+	static uint32_t start_time = 0;
+	static uint8_t re_enable_flag = 0;
+	static uint32_t WAIT_TIME = 1000;
+	if(my_fabsf(LK_dial_motor.give_current) > 300 && my_fabsf(LK_dial_motor.given_current) < 30)
+	{
+		if(xTaskGetTickCount() - start_time > WAIT_TIME)
+		{
+			re_enable_flag = 1;
+		}
+	}
+	else
+	{
+		start_time = xTaskGetTickCount();
+		re_enable_flag = 0;
+	}
+
+    if ((Game_Robot_State.power_management_shooter_output == 1 && Referee_Shooter_Power_flag_last == 0) || re_enable_flag || LK_dial_motor.errorState != 0)
+    {
+		Allocate_Can_Msg(0, 0, 0, 0, CAN_FRIC_CMD);
+		vTaskDelay(1);
+        for (int8_t i = 0; i < 5; i++)
+        {
+            LK_Stop(CAN_DIAL_CMD);
+            vTaskDelay(1);
+        }   
+        for (int8_t i = 0; i < 5; i++)
+        {
+            LK_Clear_Error(CAN_DIAL_CMD);
+            vTaskDelay(1);
+        }   
+        for (int8_t i = 0; i < 5; i++)
+        {
+            LK_Run(CAN_DIAL_CMD);
+            vTaskDelay(1);
+        }
+		vTaskDelay(200);
+		start_time = xTaskGetTickCount();
+		re_enable_flag = 0;
+    }
+    Referee_Shooter_Power_flag_last = Game_Robot_State.power_management_shooter_output;
+}
+
 void Shoot_Task(void const *argument)
 {
 	Shoot_Motor_Pid_Init();
@@ -479,10 +524,16 @@ void Shoot_Task(void const *argument)
 		Allocate_Can_Msg(fric_motor[0].give_current, fric_motor[1].give_current, 0, 0, CAN_FRIC_CMD);
 		Allocate_Can_Msg(LK_MOTOR_TORQUE_CONTROL_CMD_ID, 0, LK_dial_motor.give_current, 0, CAN_DIAL_CMD);
 		vTaskDelay(2);
+		if (cnt % 25 == 0)
+		{
+			Allocate_Can_Msg(LK_MOTOR_READ_ERROR_CMD_ID, 0, 0, 0, CAN_DIAL_CMD);
+		}
+		auto_re_enable_shooter();
 		// Vofa_Send_Data4(shoot_control.current_heat_without_referee*(-100), motor_measure_fric[0].given_current, motor_measure_fric[1].given_current, 0);
 		//if(cnt % 2 ==0)
 		//Allocate_Can_Msg(LK_MOTOR_READ_ERROR_CMD_ID, 0, 0, 0, CAN_DIAL_CMD);
-
+		//Vofa_Send_Data4(shoot_control.current_heat_without_referee, motor_measure_fric[0].given_current, motor_measure_fric[1].given_current, Power_Heat_Data.shooter_17mm_barrel_heat);
+		//Vofa_Send_Data4(Power_Heat_Data.shooter_17mm_barrel_heat, Shoot_Data.bullet_speed, shoot_control.current_heat_without_referee, 0);
 		cnt == 120 ? cnt = 1 : cnt++; // div等于2,3,4,5的最小公倍数时重置
 		vTaskDelay(2);
 	}

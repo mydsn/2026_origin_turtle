@@ -91,6 +91,7 @@ typedef struct // 云台小yaw轴，pitch轴的6020结构体
     fp32 ENC_angle_set_last;
     
     fp32 INS_speed_last; // 用于滤波
+    fp32 INS_angle_last;
 
     fp32 angle_err_speed_ff;     // 速度前馈项(基于目标角度的差分)
     fp32 autoaim_mpc_speed_ff;   // 速度前馈（基于自瞄mpc)
@@ -113,6 +114,8 @@ typedef struct // 大yaw 达妙6006结构体
     int kp_int;
     int kd_int;
     float pos;
+    float pos_last;
+    float pos_filtered;
     float vel;
     float vel_filtered;
     float vel_last;
@@ -153,6 +156,7 @@ typedef struct // 摩擦轮电机结构体 3508
 
 typedef struct
 {
+    uint8_t errorState;
     int8_t temperature;
     fp32 speed_now; // rpm
     fp32 speed_set;

@@ -41,7 +41,9 @@ void referee_usart_task(void const *argument)
 		vTaskDelay(4);
 		/* 向裁判系统发送哨兵自主决策数据 */
 		Sentry_PushUp_Cmd(&Sentry_Auto_Cmd_Send, Game_Robot_State.robot_id);
-		vTaskDelay(16);
+		vTaskDelay(8);
+		unpack_radar_information_wave_info();
+		vTaskDelay(8);
 //		Sentry_To_Lidar_Cmd(&Sentry_Interactive_With_Liadr, Game_Robot_State.robot_id);
 	}
 }

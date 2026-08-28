@@ -103,15 +103,15 @@ void NUC_USBD_Tx(uint8_t cmdid)
 	case CMD_ID_AUTOAIM_DATA_TX:
 		Protocol_Head.Length = LENGTH_AUTOAIM_DATA_TX + PROTOCAL_HEAD_LENGTH + CRC_TAIL_LENGTH;
 		memcpy(NUC_USBD_AutoAim_TxBuf, (uint8_t *)(&Protocol_Head), PROTOCAL_HEAD_LENGTH);
-		AutoAim_Data_Transmit.Pitch = -imu.pitch;
+		AutoAim_Data_Transmit.Pitch = -DMIMU_Angle.Pitch;
 		AutoAim_Data_Transmit.Roll = -imu.roll;
-		AutoAim_Data_Transmit.Small_Yaw = (imu.yaw > 0.0f ? (imu.yaw - 180.0f) : (imu.yaw + 180.0f));
+		AutoAim_Data_Transmit.Small_Yaw = (DMIMU_Angle.Yaw > 0.0f ? (DMIMU_Angle.Yaw - 180.0f) : (DMIMU_Angle.Yaw + 180.0f));
 		AutoAim_Data_Transmit.Big_Yaw = AutoAim_Data_Transmit.Small_Yaw + (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);
 		AutoAim_Data_Transmit.mode = 0; // 随便发一个值
-		AutoAim_Data_Transmit.w = imu.q[0];
-		AutoAim_Data_Transmit.x = imu.q[1];//+
-		AutoAim_Data_Transmit.y = imu.q[2];//-
-		AutoAim_Data_Transmit.z = imu.q[3];//-
+		AutoAim_Data_Transmit.w = DMIMU_Angle.w;
+		AutoAim_Data_Transmit.x = DMIMU_Angle.x;//+
+		AutoAim_Data_Transmit.y = DMIMU_Angle.y;//-
+		AutoAim_Data_Transmit.z = DMIMU_Angle.z;//-
 		AutoAim_Data_Transmit.small_yaw_speed = gimbal_small_yaw_motor.INS_speed_now;
 		AutoAim_Data_Transmit.pitch_speed = gimbal_pitch_motor.INS_speed_now;
 		AutoAim_Data_Transmit.bullet_shoot_num = 0; // 随便发一个值
@@ -148,7 +148,9 @@ void NUC_USBD_Tx(uint8_t cmdid)
 		Referee_Data_Transmit.shooter_heat_limit = Game_Robot_State.shooter_barrel_heat_limit;
 		Referee_Data_Transmit.shooter_heat_now = Power_Heat_Data.shooter_17mm_barrel_heat;
 		Referee_Data_Transmit.remain_energy = Buff_Musk.remaining_energy;
-		Referee_Data_Transmit.state_now = (Sentry_Info.sentry_mode == 0 ? NUC_Data_Receive.target_mode: Sentry_Info.sentry_mode);
+		Referee_Data_Transmit.state_now = (Sentry_Info.sentry_mode == 0 ? NUC_Data_Receive.target_mode : 
+			((Sentry_Info.is_strengthen_mode) ? (Sentry_Info.sentry_mode + 3) : Sentry_Info.sentry_mode));	
+		Referee_Data_Transmit.big_yaw_cboard = INS.Yaw;
 		// Referee_Data_Transmit.state_now = NUC_Data_Receive.target_mode;
 
 		//全局信息
@@ -156,20 +158,32 @@ void NUC_USBD_Tx(uint8_t cmdid)
 	  	Referee_Data_Transmit.game_progress = Game_Status.game_progress;
 		Referee_Data_Transmit.ally_outpost_HP = Game_Robot_HP.ally_outpost_HP;
 		Referee_Data_Transmit.ally_base_HP = Game_Robot_HP.ally_base_HP;
+		Referee_Data_Transmit.enemy_outpost_HP = Game_Robot_HP.enemy_outpost_HP;
+		Referee_Data_Transmit.enemy_base_HP = Game_Robot_HP.enemy_base_HP;
 		Referee_Data_Transmit.rfid_status = RFID_Status.rfid_status;
-		Referee_Data_Transmit.defend_fortress = Radar_To_Sentry_Data.defend_fortress;
-		Referee_Data_Transmit.outpost_alive = Radar_To_Sentry_Data.outpost_alive;
-		Referee_Data_Transmit.catch_hero = 0;
-		Referee_Data_Transmit.catch_engineer = 0;
-		Referee_Data_Transmit.bumpy_exist_enemy = 0;
-		Referee_Data_Transmit.enemy_base_flower = 0;
+		Referee_Data_Transmit.defend_fortress = Event_Data.fortress_state > 1 ? 1 : 0;
+		Referee_Data_Transmit.outpost_alive = Radar_Information_Wave_Data.outpost_alive;
+		Referee_Data_Transmit.catch_hero = Radar_Information_Wave_Data.catch_hero;
+		Referee_Data_Transmit.catch_engineer = Radar_Information_Wave_Data.catch_engineer;
+		Referee_Data_Transmit.bumpy_exist_enemy = Radar_Information_Wave_Data.bumpy_exist_enemy;
+		Referee_Data_Transmit.enemy_base_flower = Radar_Information_Wave_Data.enemy_base_flower;
 		Referee_Data_Transmit.could_fire = Game_Robot_State.power_management_shooter_output;
 		Referee_Data_Transmit.big_pitch_state = get_big_pitch_state();
-
+		Referee_Data_Transmit.can_activate_power_rune =  Sentry_Info.can_activate_power_rune;
+		Referee_Data_Transmit.success_activate_power_rune = Event_Data.small_power_rune_state;
+		Referee_Data_Transmit.dart_final_type = Event_Data.dart_final_type;
+		Referee_Data_Transmit.enemy_hero_invincible = enemy_invincible_bits;
+		Referee_Data_Transmit.enemy_engineer_invincible = (enemy_invincible_bits & 0x02) >> 1;
+		Referee_Data_Transmit.enemy_infantry3_invincible = (enemy_invincible_bits & 0x04) >> 2;
+		Referee_Data_Transmit.enemy_infantry4_invincible = (enemy_invincible_bits & 0x08) >> 3;
+		Referee_Data_Transmit.enemy_sentry_invincible = (enemy_invincible_bits & 0x16) >> 4;
+		uint8_t is_red_team = (Game_Robot_State.robot_id < 100) ? 1 : 0;
 		if(Robot_Command.target_position_x == 0 && Robot_Command.target_position_y == 0)
 			Referee_Data_Transmit.rush_home = 0;
-		else if (Game_Status.game_progress == Game_Progress_Battle)
-			Referee_Data_Transmit.rush_home = (Robot_Command.target_position_x <= 14.0f ? 1 : 2); // 1冲中央高地，2冲泉水
+		else if (Game_Status.game_progress == Game_Progress_Battle && is_red_team == 1)
+			Referee_Data_Transmit.rush_home = (Robot_Command.target_position_x <= 14.0f ? 1 : 2); // 1回家，2冲泉水
+		else if (Game_Status.game_progress == Game_Progress_Battle && is_red_team == 0)
+			Referee_Data_Transmit.rush_home = (Robot_Command.target_position_x <= 14.0f ? 2 : 1); // 1回家，2冲泉水
 		
 		memcpy(NUC_USBD_Referee_TxBuf + PROTOCAL_HEAD_LENGTH, (uint8_t *)(&Referee_Data_Transmit), LENGTH_REFEREE_DATA_TX);
 

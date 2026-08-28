@@ -63,11 +63,11 @@ I (../Inc/gpio.h)(0x6A16F62D)
 I (../Chassis_Board/App/remote_control.h)(0x6A16F62D)
 I (../Chassis_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Chassis_Board/BSP/bsp_rc.h)(0x6A16F62D)
-I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A57AEE1)
+I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A6C7840)
 I (../Chassis_Board/App/pid.h)(0x6A16F62D)
 I (../Chassis_Board/Tasks/Can_Timer_Task.h)(0x6A16F62D)
 I (../Chassis_Board/BSP/bsp_dwt.h)(0x6A16F62D)
-I (../Chassis_Board/BSP/bsp_buzzer.h)(0x6A5A6D24)
+I (../Chassis_Board/BSP/bsp_buzzer.h)(0x6A74E7D2)
 I (../Chassis_Board/BSP/bsp_delay.h)(0x6A16F62D)
 F (../Src/gpio.c)(0x6A16F62D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\gpio.o --omf_browse chassis_board\gpio.crf --depend chassis_board\gpio.d)
 I (../Inc/gpio.h)(0x6A16F62D)
@@ -1681,8 +1681,8 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
-F (..\Chassis_Board\BSP\bsp_can_chassis.c)(0x6A57AEE1)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\bsp_can_chassis.o --omf_browse chassis_board\bsp_can_chassis.crf --depend chassis_board\bsp_can_chassis.d)
-I (..\Chassis_Board\BSP\bsp_can_chassis.h)(0x6A57AEE1)
+F (..\Chassis_Board\BSP\bsp_can_chassis.c)(0x6A72125C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\bsp_can_chassis.o --omf_browse chassis_board\bsp_can_chassis.crf --depend chassis_board\bsp_can_chassis.d)
+I (..\Chassis_Board\BSP\bsp_can_chassis.h)(0x6A6C7840)
 I (../Chassis_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Chassis_Board/App/pid.h)(0x6A16F62D)
 I (../Inc/can.h)(0x6A16F62D)
@@ -1736,7 +1736,7 @@ I (..\Chassis_Board\BSP\bsp_cap.h)(0x6A16F62D)
 I (..\Chassis_Board\BSP\bsp_dwt.h)(0x6A16F62D)
 I (../Chassis_Board/App/motor.h)(0x6A16F62D)
 I (../Chassis_Board/Tasks/detect_task.h)(0x6A16F62D)
-I (../Chassis_Board/Tasks/Chassis_Task.h)(0x6A5A8BA6)
+I (../Chassis_Board/Tasks/Chassis_Task.h)(0x6A721B5A)
 I (../Chassis_Board/support/user_common_lib.h)(0x6A16F62D)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\string.h)(0x6025237E)
 F (..\Chassis_Board\BSP\bsp_Cboard_imu_pwm.c)(0x6A16F62D)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\bsp_cboard_imu_pwm.o --omf_browse chassis_board\bsp_cboard_imu_pwm.crf --depend chassis_board\bsp_cboard_imu_pwm.d)
@@ -1779,7 +1779,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
 F (..\Chassis_Board\BSP\bsp_buzzer.c)(0x6A58B3B7)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\bsp_buzzer.o --omf_browse chassis_board\bsp_buzzer.crf --depend chassis_board\bsp_buzzer.d)
-I (..\Chassis_Board\BSP\bsp_buzzer.h)(0x6A5A6D24)
+I (..\Chassis_Board\BSP\bsp_buzzer.h)(0x6A74E7D2)
 I (../Chassis_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
@@ -1945,8 +1945,8 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_spi.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
-F (..\Chassis_Board\Tasks\Chassis_Task.c)(0x6A5AA79C)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\chassis_task.o --omf_browse chassis_board\chassis_task.crf --depend chassis_board\chassis_task.d)
-I (..\Chassis_Board\Tasks\Chassis_Task.h)(0x6A5A8BA6)
+F (..\Chassis_Board\Tasks\Chassis_Task.c)(0x6A77D241)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\chassis_task.o --omf_browse chassis_board\chassis_task.crf --depend chassis_board\chassis_task.d)
+I (..\Chassis_Board\Tasks\Chassis_Task.h)(0x6A721B5A)
 I (../Chassis_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Chassis_Board/App/pid.h)(0x6A16F62D)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/FreeRTOS.h)(0x6A16F62D)
@@ -1962,7 +1962,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6A16F62D)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6A16F62D)
 I (../Chassis_Board/App/remote_control.h)(0x6A16F62D)
 I (../Chassis_Board/BSP/bsp_rc.h)(0x6A16F62D)
-I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A57AEE1)
+I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A6C7840)
 I (../Inc/can.h)(0x6A16F62D)
 I (../Inc/main.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal.h)(0x6A16F62D)
@@ -2048,7 +2048,7 @@ I (../Middlewares/Third_Party/FreeRTOS/Source/include/task.h)(0x6A16F62D)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/list.h)(0x6A16F62D)
 I (../Middlewares/Third_Party/FreeRTOS/Source/include/timers.h)(0x6A16F62D)
 I (..\Chassis_Board\Tasks\Can_Timer_Task.h)(0x6A16F62D)
-I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A57AEE1)
+I (../Chassis_Board/BSP/bsp_can_chassis.h)(0x6A6C7840)
 I (../Chassis_Board/App/struct_typedef.h)(0x6A16F62D)
 I (../Chassis_Board/App/pid.h)(0x6A16F62D)
 I (../Inc/can.h)(0x6A16F62D)
@@ -2324,7 +2324,7 @@ I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_tim_ex.h)(0x6A16F62D)
 I (../Drivers/STM32F4xx_HAL_Driver/Inc/stm32f4xx_hal_uart.h)(0x6A16F62D)
 I (D:\MDK-ARM\core\ARM\ARMCC\include\string.h)(0x6025237E)
 I (../Inc/usart.h)(0x6A16F62D)
-F (..\Chassis_Board\App\Chassis_Power_Limitor.c)(0x6A58D578)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\chassis_power_limitor.o --omf_browse chassis_board\chassis_power_limitor.crf --depend chassis_board\chassis_power_limitor.d)
+F (..\Chassis_Board\App\Chassis_Power_Limitor.c)(0x6A61E060)(--c99 -c --cpu Cortex-M4.fp.sp -g -O1 --apcs=interwork --split_sections -I ../Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc -I ../Drivers/STM32F4xx_HAL_Driver/Inc/Legacy -I ../Middlewares/Third_Party/FreeRTOS/Source/include -I ../Middlewares/Third_Party/FreeRTOS/Source/CMSIS_RTOS -I ../Middlewares/Third_Party/FreeRTOS/Source/portable/RVDS/ARM_CM4F -I ../Drivers/CMSIS/Device/ST/STM32F4xx/Include -I ../Drivers/CMSIS/Include -I ../Chassis_Board/Drvs -I ../Chassis_Board/App -I ../Chassis_Board/BSP -I ../Chassis_Board/Tasks -I ../Chassis_Board/support -I ../Chassis_Board/algorithm -I ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc -I ../Middlewares/ST/STM32_USB_Device_Library/Class/CDC/Inc-I.\RTE\_Chassis_Board-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\Include-ID:\MDK-ARM\pack\ARM\CMSIS-DSP\1.16.2\PrivateInclude-ID:\MDK-ARM\pack\ARM\CMSIS\5.8.0\CMSIS\Core\Include-D__UVISION_VERSION="536" -D_RTE_ -DSTM32F407xx -D_RTE_ -DUSE_HAL_DRIVER -DSTM32F407xx -DARM_MATH_CM4 -D__FPU_USED="1U" -D__FPU_PRESENT="1U" -D__CC_ARM -DARM_MATH_MATRIX_CHECK -DARM_MATH_ROUNDING-o chassis_board\chassis_power_limitor.o --omf_browse chassis_board\chassis_power_limitor.crf --depend chassis_board\chassis_power_limitor.d)
 I (..\Chassis_Board\App\Chassis_Power_Limitor.h)(0x6A16F62D)
 I (..\Chassis_Board\App\motor.h)(0x6A16F62D)
 I (..\Chassis_Board\App\struct_typedef.h)(0x6A16F62D)

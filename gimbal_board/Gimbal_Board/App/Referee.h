@@ -126,10 +126,10 @@ extern "C"
 #define UI_DataID_Draw7 0x104	 // 客户端绘制7个图形
 #define UI_DataID_DrawChar 0x110 // 客户端绘制字符图形
 
-	/* 雷达,哨兵自主决策cmdID */
+/* 雷达,哨兵自主决策cmdID */
 #define SEND_TO_LIDAR 0x0202
 #define SENTRY_AUTO_SEND 0x0120 //哨兵自主决策指令的cmd_id
-#define DRONE_TO_SENTRY_DATA_CMD_ID 0x0201 // 无人机发给哨兵的数据cmd_id
+#define RADAR_INFORMATION_WAVE_DATA_CMD_ID 0x0201 // 雷达发给哨兵的信息波数据cmd_id
 #define RADAR_TO_SENTRY_DATA_CMD_ID 0x0202 // 雷达发给哨兵的数据cmd_id
 /* UI删除操作 */
 #define UI_Delete_Invalid 0 // 空操作
@@ -208,8 +208,8 @@ extern "C"
 		uint8_t central_state : 2;
 		uint8_t fortress_state : 2;
 		uint8_t ally_outpost_gainpoint_state : 2;
-		uint8_t ally_base_gainpoint_state : 2;
-		uint8_t reserved_2 : 1;
+		uint8_t ally_base_gainpoint_state : 1;
+		uint8_t reserved_2 : 2;
 	} ext_event_data_t;
 
 	typedef __packed struct // 0x0104 裁判警告信息
@@ -339,9 +339,9 @@ extern "C"
 		uint16_t can_activate_power_rune : 1; // bit14: 能量机关是否可激活
 		uint16_t is_strengthen_mode : 1;				  // bit15: 哨兵当前姿态是否为强化姿态
 	
-		uint8_t strengthen_attack_remaining_time; 	// bit0-7: 哨兵进攻姿态弱化前剩余可持续时长（单位秒，下同）
-		uint8_t strengthen_defense_remaining_time; 	// bit8-15: 哨兵防御姿态弱化前剩余可持续时长
-		uint8_t strengthen_move_remaining_time; 	// bit16-23: 哨兵移动姿态弱化前剩余可持续时长
+		uint8_t attack_remaining_time; 	// bit0-7: 哨兵进攻姿态弱化前剩余可持续时长（单位秒，下同）
+		uint8_t defense_remaining_time; 	// bit8-15: 哨兵防御姿态弱化前剩余可持续时长
+		uint8_t move_remaining_time; 	// bit16-23: 哨兵移动姿态弱化前剩余可持续时长
 		uint8_t reserved_2;				  			// bit24-31: 保留位
 		uint8_t can_strengthen_attack_time; 		// bit32-39: 哨兵强化进攻姿态剩余可持续时长 
 		uint8_t can_strengthen_defense_time; 		// bit40-47: 哨兵强化防御姿态剩余可持续时长 
@@ -371,15 +371,22 @@ extern "C"
 		uint8_t enemy_base_flower; // 1基地开花，0基地未开花
 	} ext_radar_to_sentry_data_t;
 
-	typedef __packed struct // 0x0301 机器人间通信结构体，无人机发给哨兵的数据
+	typedef __packed struct // 0x0301 机器人间通信结构体，雷达发给哨兵的信息波数据
 	{
 		uint16_t data_cmd_id;
 		uint16_t sender_ID;
 		uint16_t receiver_ID;
 
-		//无人机发给哨兵的数据
-		uint8_t need_enable_power_rune; // 1需要使能量机关进入正在激活状态，0不需要使能量机关进入正在激活状态
-	} ext_drone_to_sentry_data_t;
+		// 雷达相关数据
+		uint8_t data[17];
+		//雷达发给哨兵的数据（按顺序）
+		uint8_t defend_fortress;   // 是否要回防入侵我方堡垒的敌人，1堡垒有人，0堡垒没人
+		uint8_t outpost_alive;	   // 是否进攻前哨站，若敌方前哨站存活则置1
+		uint8_t catch_hero;		   // 抓英雄,如果要抓则发送目标区域代号
+		uint8_t catch_engineer;	   // 抓工程,如果要抓则发送目标区域代号,想上中央高地就发1，兑矿无敌发2
+		uint8_t bumpy_exist_enemy; // 1有人0没人，只管我方半场
+		uint8_t enemy_base_flower; // 1基地开花，0基地未开花
+	} ext_radar_information_wave_data_t;
 
 	typedef __packed struct // 0x0301 机器人间通信 头结构体
 	{
@@ -395,10 +402,10 @@ extern "C"
 			uint32_t buy_bullet_num : 11;	// 将要兑换的发弹量值，开局为 0，修改此值后，哨兵在补血点即可兑换允许发弹量,此值的变化需要单调递增
 			uint32_t remote_buy_bullet_request_num : 4; // 哨兵远程兑换发弹量的请求次数,开局为 0，修改此值即可请求远程兑换发弹量
 			uint32_t remote_buy_blood_request_num : 4; 	// 哨兵远程兑换血量的请求次数,开局为 0，修改此值即可请求远程兑换血量
-			uint32_t change_sentry_mode : 2;		   	// 哨兵修改当前姿态指令，1为进攻姿态,2为防御姿态,3为移动姿态，
+			uint32_t change_sentry_mode : 3;		   	// 哨兵修改当前姿态指令，1为进攻姿态,2为防御姿态,3为移动姿态，
 													   	//4为强化进攻姿态，5为强化防御姿态，6为强化移动姿态。默认为3；修改此值即可改变哨兵姿态。 
 			uint32_t enable_power_rune : 1;			   	// 哨兵机器人是否确认使能量机关进入正在激活状态，1 为确认。默认为 0。
-			uint32_t reserved : 8; 
+			uint32_t reserved : 7; 
 	} sentry_cmd_t;
 
 	typedef __packed struct // 0x0301 机器人间通信 哨兵与其他机器人通信指令，此为发送结构体（2025赛季为发送给雷达，2026赛季未使用）
@@ -566,7 +573,7 @@ extern "C"
 
 	/* 0x030X */
 	extern ext_radar_to_sentry_data_t Radar_To_Sentry_Data;
-	extern ext_drone_to_sentry_data_t Drone_To_Sentry_Data;
+	extern ext_radar_information_wave_data_t Radar_Information_Wave_Data;
 	extern ext_robot_command_t Robot_Command;
 	extern ext_client_map_command_t Client_Map_Command;
 
@@ -581,6 +588,19 @@ extern "C"
 	/* 哨兵专用结构体 */
 	extern Sentry_Auto_Cmd_Send_t Sentry_Auto_Cmd_Send;
 	extern Sentry_Interactive_With_Liadr_t Sentry_Interactive_With_Liadr;
+
+	// 雷达相关数据
+	extern uint16_t enemy_hero_hp;
+	extern uint16_t enemy_engineer_hp;
+	extern uint16_t enemy_infantry3_hp;
+	extern uint16_t enemy_infantry4_hp;
+	extern uint16_t enemy_sentry_hp;
+	extern uint16_t enemy_gold;
+	extern uint8_t  enemy_sentry_posture;   /* 0无效,1-6有效 */
+	extern uint8_t  enemy_invincible_bits;  /* bit0:英雄, bit1:工程, bit2:3号步兵, bit3:4号步兵, bit4:哨兵 */
+	extern uint8_t  enemy_seq;
+	extern uint8_t last_enemy_seq;
+	extern uint8_t  enemy_valid_flags;      /* bit0:血量, bit1:金币, bit2:姿态, bit3:无敌 */
 
 	/* Functions -----------------------------------------------------------------*/
 	void Referee_StructInit(void);

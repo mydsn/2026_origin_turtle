@@ -96,3 +96,6 @@ gimbal_board\detect_task.o: D:\MDK-ARM\core\ARM\ARMCC\Bin\..\include\stdlib.h
 gimbal_board\detect_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_core.h
 gimbal_board\detect_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ioreq.h
 gimbal_board\detect_task.o: ../Middlewares/ST/STM32_USB_Device_Library/Core/Inc/usbd_ctlreq.h
+gimbal_board\detect_task.o: ../Gimbal_Board/App/Referee.h
+gimbal_board\detect_task.o: ../Gimbal_Board/App/protocol.h
+gimbal_board\detect_task.o: ../Gimbal_Board/support/fifo.h

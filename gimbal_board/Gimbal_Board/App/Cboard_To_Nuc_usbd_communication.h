@@ -71,11 +71,15 @@ typedef struct
 	uint8_t remain_energy;  //剩余底盘能量
 	uint8_t health_state;	// 健康状态
 	uint8_t state_now; //当前姿态
+	float big_yaw_cboard; //当前大yaw（°）,用c板的值
+	
 	//全局信息
 	uint16_t stage_remain_time;
 	uint8_t game_progress;
 	uint16_t ally_outpost_HP;
 	uint16_t ally_base_HP;
+	uint16_t enemy_outpost_HP;
+	uint16_t enemy_base_HP;
 	uint32_t rfid_status;
 	bool_t defend_fortress;		 // 是否要回防入侵我方堡垒的敌人，1堡垒有人，0堡垒没人
 	bool_t outpost_alive; //是否进攻前哨站，若敌方前哨站存活则置1
@@ -86,6 +90,14 @@ typedef struct
 	uint8_t enemy_base_flower; //1基地开花，0基地未开花
 	uint8_t could_fire; //发射机构是否解锁
 	uint8_t big_pitch_state; //2完成展开，1完成折叠, 0正在变形
+	uint8_t can_activate_power_rune; //是否可以激活能量机关模式
+	uint8_t success_activate_power_rune; //是否成功激活能量机关模式,0 为未激活，1 为已激活，2 为正在激活
+	uint8_t dart_final_type; //我方基地最后一次被飞镖攻击的类型
+	bool_t enemy_hero_invincible;	//敌方英雄是否无敌, 0没无敌，1无敌，下同
+	bool_t enemy_engineer_invincible;	//敌方工程是否无敌
+	bool_t enemy_infantry3_invincible;	//敌方兵种3是否无敌
+	bool_t enemy_infantry4_invincible;	//敌方兵种4是否无敌
+	bool_t enemy_sentry_invincible;	//敌方哨兵是否无敌
 } __attribute__((__packed__)) Referee_Data_Tx;
 /*******************************************END**********************************************/
 
@@ -93,7 +105,7 @@ typedef struct
 typedef struct
 {
 	//模式切换相关数据
-	uint8_t chassis_mode;  //1跟头2陀螺
+	uint8_t chassis_mode;  //1跟头2陀螺3特定装甲板跟头
 	uint8_t pass_tunnel_mode;
 	uint8_t middle_hit_home; //中央高地冲家的云台模式
 	uint8_t pitch_mode; 	//打人0打前哨1
@@ -117,6 +129,7 @@ typedef struct
 	uint8_t big_pitch_target_state; //0展开，1折叠
 	bool_t updownhill_state;		 // 是否正在上坡
 	bool_t ready_catch_hero; // 是否到达抓英雄的点位
+	uint8_t is_arrival_point; // 导航是否到达目标点位,到点则慢速小陀螺
 } __attribute__((__packed__)) NUC_Data_Rx;
 
 /*******************************************END**********************************************/

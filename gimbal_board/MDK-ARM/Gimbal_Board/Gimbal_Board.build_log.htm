@@ -27,15 +27,27 @@ Project File Date:  07/16/2026
 <h2>Output:</h2>
 *** Using Compiler 'V5.06 update 7 (build 960)', folder: 'D:\MDK-ARM\core\ARM\ARMCC\Bin'
 Build target 'Gimbal_Board'
+compiling Send_Chassis_Task.c...
 compiling Cboard_To_Nuc_usbd_communication.c...
-compiling Shoot_Task.c...
-..\Gimbal_Board\Tasks\Shoot_Task.c(179): warning:  #223-D: function "get_big_pitch_state" declared implicitly
-  	if (start_fric && get_big_pitch_state() == BIG_PITCH_STRETCH) //大pitch完成展开时才能开始转动摩擦轮
-..\Gimbal_Board\Tasks\Shoot_Task.c: 1 warning, 0 errors
+..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.c(101): warning:  #546-D: transfer of control bypasses initialization of:
+            variable "is_red_team"  (declared at line 180)
+  	switch (cmdid)
+  	^
+..\Gimbal_Board\App\Cboard_To_Nuc_usbd_communication.c: 1 warning, 0 errors
+compiling Gimbal_Task.c...
+..\Gimbal_Board\Tasks\Gimbal_Task.c(801): warning:  #188-D: enumerated type mixed with another type
+          gimbal_control.big_pitch_target_state = NUC_Data_Receive.big_pitch_target_state;
+..\Gimbal_Board\Tasks\Gimbal_Task.c(834): warning:  #188-D: enumerated type mixed with another type
+      gimbal_control.big_pitch_target_state = NUC_Data_Receive.big_pitch_target_state;
+..\Gimbal_Board\Tasks\Gimbal_Task.c(971): warning:  #550-D: variable "big_yaw_mode_last"  was set but never used
+      gimbal_motor_control_mode_t small_yaw_mode_last, pitch_mode_last, big_yaw_mode_last;
+..\Gimbal_Board\Tasks\Gimbal_Task.c(1096): warning:  #188-D: enumerated type mixed with another type
+          gimbal_control.big_pitch_target_state = NUC_Data_Receive.big_pitch_target_state;
+..\Gimbal_Board\Tasks\Gimbal_Task.c: 4 warnings, 0 errors
 linking...
-Program Size: Code=68748 RO-data=4236 RW-data=932 ZI-data=65068  
+Program Size: Code=71132 RO-data=4260 RW-data=996 ZI-data=65388  
 FromELF: creating hex file...
-"Gimbal_Board\Gimbal_Board.axf" - 0 Error(s), 1 Warning(s).
+"Gimbal_Board\Gimbal_Board.axf" - 0 Error(s), 5 Warning(s).
 
 <h2>Software Packages used:</h2>
 
@@ -67,42 +79,42 @@ Package Vendor: Keil
    * Component: ARM::CMSIS:CORE:5.5.0
 
    * Component: ARM::CMSIS:DSP:Source:1.16.2
-      Include file:  Include\arm_common_tables.h
       Include file:  Include\arm_math.h
-      Include file:  Include\arm_common_tables_f16.h
       Include file:  Include\arm_math_f16.h
-      Include file:  Include\arm_const_structs.h
-      Source file:   Source\ComplexMathFunctions\ComplexMathFunctionsF16.c
-      Source file:   Source\FilteringFunctions\FilteringFunctions.c
-      Source file:   Source\InterpolationFunctions\InterpolationFunctionsF16.c
-      Source file:   Source\StatisticsFunctions\StatisticsFunctionsF16.c
-      Source file:   Source\SupportFunctions\SupportFunctionsF16.c
-      Source file:   Source\CommonTables\CommonTables.c
-      Include file:  Include\arm_const_structs_f16.h
+      Include file:  Include\arm_common_tables.h
+      Include file:  Include\arm_common_tables_f16.h
       Source file:   Source\BasicMathFunctions\BasicMathFunctions.c
-      Source file:   Source\InterpolationFunctions\InterpolationFunctions.c
-      Source file:   Source\WindowFunctions\WindowFunctions.c
-      Source file:   Source\TransformFunctions\TransformFunctions.c
-      Source file:   Source\BasicMathFunctions\BasicMathFunctionsF16.c
       Source file:   Source\TransformFunctions\TransformFunctionsF16.c
-      Source file:   Source\SVMFunctions\SVMFunctions.c
-      Source file:   Source\MatrixFunctions\MatrixFunctionsF16.c
-      Source file:   Source\CommonTables\CommonTablesF16.c
-      Source file:   Source\DistanceFunctions\DistanceFunctionsF16.c
-      Source file:   Source\QuaternionMathFunctions\QuaternionMathFunctions.c
-      Source file:   Source\ComplexMathFunctions\ComplexMathFunctions.c
-      Source file:   Source\BayesFunctions\BayesFunctionsF16.c
-      Source file:   Source\SVMFunctions\SVMFunctionsF16.c
-      Source file:   Source\FastMathFunctions\FastMathFunctions.c
-      Source file:   Source\MatrixFunctions\MatrixFunctions.c
-      Source file:   Source\StatisticsFunctions\StatisticsFunctions.c
-      Source file:   Source\SupportFunctions\SupportFunctions.c
-      Source file:   Source\FilteringFunctions\FilteringFunctionsF16.c
-      Source file:   Source\FastMathFunctions\FastMathFunctionsF16.c
-      Source file:   Source\BayesFunctions\BayesFunctions.c
       Source file:   Source\DistanceFunctions\DistanceFunctions.c
+      Source file:   Source\StatisticsFunctions\StatisticsFunctions.c
+      Source file:   Source\InterpolationFunctions\InterpolationFunctions.c
+      Source file:   Source\BayesFunctions\BayesFunctions.c
+      Include file:  Include\arm_const_structs_f16.h
+      Source file:   Source\StatisticsFunctions\StatisticsFunctionsF16.c
+      Source file:   Source\SVMFunctions\SVMFunctions.c
+      Source file:   Source\SupportFunctions\SupportFunctionsF16.c
+      Source file:   Source\TransformFunctions\TransformFunctions.c
+      Source file:   Source\FastMathFunctions\FastMathFunctionsF16.c
+      Source file:   Source\DistanceFunctions\DistanceFunctionsF16.c
       Source file:   Source\ControllerFunctions\ControllerFunctions.c
-Build Time Elapsed:  00:00:05
+      Source file:   Source\WindowFunctions\WindowFunctions.c
+      Source file:   Source\BayesFunctions\BayesFunctionsF16.c
+      Source file:   Source\SupportFunctions\SupportFunctions.c
+      Source file:   Source\FastMathFunctions\FastMathFunctions.c
+      Source file:   Source\CommonTables\CommonTables.c
+      Source file:   Source\FilteringFunctions\FilteringFunctions.c
+      Source file:   Source\BasicMathFunctions\BasicMathFunctionsF16.c
+      Source file:   Source\ComplexMathFunctions\ComplexMathFunctionsF16.c
+      Source file:   Source\ComplexMathFunctions\ComplexMathFunctions.c
+      Include file:  Include\arm_const_structs.h
+      Source file:   Source\QuaternionMathFunctions\QuaternionMathFunctions.c
+      Source file:   Source\MatrixFunctions\MatrixFunctions.c
+      Source file:   Source\CommonTables\CommonTablesF16.c
+      Source file:   Source\FilteringFunctions\FilteringFunctionsF16.c
+      Source file:   Source\MatrixFunctions\MatrixFunctionsF16.c
+      Source file:   Source\InterpolationFunctions\InterpolationFunctionsF16.c
+      Source file:   Source\SVMFunctions\SVMFunctionsF16.c
+Build Time Elapsed:  00:00:04
 </pre>
 </body>
 </html>

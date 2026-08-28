@@ -77,6 +77,7 @@ ext_sentry_info_t Sentry_Info;
 radar_info_t Radar_Info;
 
 /* 0x030X */
+ext_radar_information_wave_data_t Radar_Information_Wave_Data;
 ext_radar_to_sentry_data_t Radar_To_Sentry_Data;
 ext_robot_command_t Robot_Command;
 ext_client_map_command_t Client_Map_Command;
@@ -92,6 +93,20 @@ UI_Delete_t UI_Delete;
 /* 哨兵专用结构体 */
 Sentry_Auto_Cmd_Send_t Sentry_Auto_Cmd_Send;
 Sentry_Interactive_With_Liadr_t Sentry_Interactive_With_Liadr;
+
+/*雷达相关数据*/
+uint16_t enemy_hero_hp;
+uint16_t enemy_engineer_hp;
+uint16_t enemy_infantry3_hp;
+uint16_t enemy_infantry4_hp;
+uint16_t enemy_sentry_hp;
+uint16_t enemy_gold;
+uint8_t  enemy_sentry_posture;   /* 0无效,1-6有效 */
+uint8_t  enemy_invincible_bits;  /* bit0:英雄, bit1:工程, bit2:3号步兵, bit3:4号步兵, bit4:哨兵 */
+uint8_t  enemy_seq;
+uint8_t last_enemy_seq;
+uint8_t  enemy_valid_flags;      /* bit0:血量, bit1:金币, bit2:姿态, bit3:无敌 */
+
 /* Functions -----------------------------------------------------------------*/
 /*==============================================================================
 			  ##### 裁判系统初始化函数 #####
@@ -124,6 +139,7 @@ void Referee_StructInit(void)
 	memset(&Ground_Robot_Position, 0, sizeof(Ground_Robot_Position));
 	memset(&Sentry_Info, 0, sizeof(Sentry_Info));
 	/* 0x030X */
+	memset(&Radar_Information_Wave_Data, 0, sizeof(Radar_Information_Wave_Data));
 	memset(&Radar_To_Sentry_Data, 0, sizeof(Radar_To_Sentry_Data));
 	memset(&Robot_Command, 0, sizeof(Robot_Command));
 	memset(&Client_Map_Command, 0, sizeof(Client_Map_Command));
@@ -251,8 +267,24 @@ void Referee_SolveFifoData(uint8_t *frame)
 	switch (cmd_id)
 	{
 	case GAME_STATE_CMD_ID:
+	{
+		static uint8_t last_game_progress = 0;
 		memcpy(&Game_Status, frame + index, sizeof(ext_game_status_t));
+		
+		// 比赛刚开始时检查
+		if (Game_Status.game_progress == Game_Progress_Battle && last_game_progress != Game_Progress_Battle)
+		{
+			memset(&Robot_Command, 0, sizeof(ext_robot_command_t));
+		}
+		// 比赛结束时置零
+		else if (Game_Status.game_progress == Game_Progress_Calculate && last_game_progress == Game_Progress_Battle)
+		{
+			memset(&Robot_Command, 0, sizeof(ext_robot_command_t));
+		}
+		
+		last_game_progress = Game_Status.game_progress;
 		break;
+	}
 	case GAME_RESULT_CMD_ID:
 		memcpy(&Game_Result, frame + index, sizeof(ext_game_result_t));
 		break;
@@ -297,10 +329,44 @@ void Referee_SolveFifoData(uint8_t *frame)
 		memcpy(&Sentry_Info, frame + index, sizeof(ext_sentry_info_t));
 		break;
 	case STUDENT_INTERACTIVE_DATA_CMD_ID:
-		memcpy(&Radar_To_Sentry_Data, frame + index, sizeof(ext_radar_to_sentry_data_t));
+	{
+		uint16_t data_cmd_id = *(uint16_t *)(frame + index); // 读取数据段内的子命令码data_cmd_id
+		uint16_t sender_id = *(uint16_t *)(frame + index + 2); // 偏移2字节跳过data_cmd_id，读取sender_ID
+		uint16_t receiver_id = *(uint16_t *)(frame + index + 4); // 偏移4字节读取receiver_ID
+
+		// 判断自身阵营，红方ID通常小于100，蓝方ID通常大于100 (哨兵是7或107)
+		uint8_t is_red_team = (Game_Robot_State.robot_id < 100) ? 1 : 0;
+		uint8_t is_blue_team = !is_red_team;
+
+		// 必须判断接收者是自己
+		if (receiver_id == Game_Robot_State.robot_id)
+		{
+			if (data_cmd_id == RADAR_TO_SENTRY_DATA_CMD_ID) 
+			{
+				// 只接收己方雷达数据 (红方雷达=9, 蓝方雷达=109)
+				if ((is_red_team && sender_id == 9) || (is_blue_team && sender_id == 109))
+				{
+					memcpy(&Radar_To_Sentry_Data, frame + index, sizeof(ext_radar_to_sentry_data_t));
+					detect_hook(RADAR_DATA_TOE);
+				}
+			}
+			if (data_cmd_id == RADAR_INFORMATION_WAVE_DATA_CMD_ID)
+			{
+				// 只接收己方雷达数据 (红方雷达=9, 蓝方雷达=109)
+				if ((is_red_team && sender_id == 9) || (is_blue_team && sender_id == 109))
+				{
+					memcpy(&Radar_Information_Wave_Data, frame + index, sizeof(ext_radar_information_wave_data_t));
+				}
+			}
+		}
 		break;
+	}
 	case ROBOT_COMMAND_CMD_ID:
-		memcpy(&Robot_Command, frame + index, sizeof(ext_robot_command_t));
+		// 只有在比赛开始的时候才允许修改这个结构体
+		if (Game_Status.game_progress == Game_Progress_Battle)
+		{
+			memcpy(&Robot_Command, frame + index, sizeof(ext_robot_command_t));
+		}
 		break;
 	case CLIENT_MAP_COMMAND_CMD_ID:
 		memcpy(&Client_Map_Command, frame + index, sizeof(ext_client_map_command_t));
@@ -310,6 +376,87 @@ void Referee_SolveFifoData(uint8_t *frame)
 		break;
 	}
 }
+
+void unpack_radar_information_wave_info(void)
+{
+    static uint32_t begin_time = 0;
+
+    /* --- 按小端序还原各字段 --- */
+    enemy_valid_flags = Radar_Information_Wave_Data.data[15];
+
+    if ((enemy_valid_flags & 0x01) == 0)
+    {
+        enemy_hero_hp      = 65535;
+        enemy_engineer_hp  = 65535;
+        enemy_infantry3_hp = 65535;
+        enemy_infantry4_hp = 65535;
+        enemy_sentry_hp    = 65535;
+    }
+    else
+    {
+        enemy_hero_hp      = (uint16_t)Radar_Information_Wave_Data.data[0] | ((uint16_t)Radar_Information_Wave_Data.data[1] << 8);
+        enemy_engineer_hp  = (uint16_t)Radar_Information_Wave_Data.data[2] | ((uint16_t)Radar_Information_Wave_Data.data[3] << 8);
+        enemy_infantry3_hp = (uint16_t)Radar_Information_Wave_Data.data[4] | ((uint16_t)Radar_Information_Wave_Data.data[5] << 8);
+        enemy_infantry4_hp = (uint16_t)Radar_Information_Wave_Data.data[6] | ((uint16_t)Radar_Information_Wave_Data.data[7] << 8);
+        enemy_sentry_hp    = (uint16_t)Radar_Information_Wave_Data.data[8] | ((uint16_t)Radar_Information_Wave_Data.data[9] << 8);
+    }
+
+    if ((enemy_valid_flags & 0x02) == 0)
+    {
+        enemy_gold = 65535;
+    }
+    else
+    {
+        enemy_gold = (uint16_t)Radar_Information_Wave_Data.data[10] | ((uint16_t)Radar_Information_Wave_Data.data[11] << 8);
+    }
+
+    if ((enemy_valid_flags & 0x04) == 0)
+    {
+        enemy_sentry_posture = 0;  // 姿态无效时置0
+    }
+    else
+    {
+        enemy_sentry_posture = Radar_Information_Wave_Data.data[12];
+    }
+
+    if ((enemy_valid_flags & 0x08) == 0)
+    {
+        enemy_invincible_bits = 0;  // 无敌标志无效时置0
+    }
+    else
+    {
+      enemy_invincible_bits = Radar_Information_Wave_Data.data[13];
+    }
+
+    enemy_seq = Radar_Information_Wave_Data.data[14];
+
+    if (!(enemy_valid_flags & 0x04)) {
+        enemy_sentry_posture = 0;  // 姿态无效时置0
+    }
+
+    if(last_enemy_seq != enemy_seq)
+    {
+        begin_time = xTaskGetTickCount();
+    }
+    else
+    {
+        if((xTaskGetTickCount() - begin_time) > 2000)
+        {
+            enemy_hero_hp      = 65535;
+            enemy_engineer_hp  = 65535;
+            enemy_infantry3_hp = 65535;
+            enemy_infantry4_hp = 65535;
+            enemy_sentry_hp    = 65535;
+            enemy_gold         = 65535;
+            enemy_sentry_posture = 0;
+            enemy_invincible_bits = 0;
+            enemy_valid_flags     = 0;
+        }
+    }
+
+    last_enemy_seq = enemy_seq; 
+}
+
 /*==============================================================================
 			  ##### 哨兵自主决策发送函数 #####
   ==============================================================================*/

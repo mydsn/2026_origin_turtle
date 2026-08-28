@@ -18,7 +18,7 @@
 
 /*********************************CAN接收ID*******************************************/
 #define SMALL_YAW_GM6020_RecID 0x205   // CAN1
-#define BIG_YAW_DM6006_RecID 0x300     // CAN1, 大Yaw的DM6006接收
+#define BIG_YAW_DM6006_RecID 0x12     // CAN1, 大Yaw的DM6006接收
 #define BIG_PITCH_DM4340_RecID 0x301   // CAN1,大pitch接收
 
 #define BIG_YAW_DMIMU_RecID 0x16       // CAN2, master id
@@ -42,6 +42,10 @@
 
 #define LK_MOTOR_TORQUE_CONTROL_CMD_ID 0xA1 // 领控拨弹盘电机命令ID
 #define LK_MOTOR_READ_ERROR_CMD_ID 0x9A // 领控拨弹盘电机读取错误位命令ID
+#define LK_MOTOR_READ_STATE_2_CMD_ID 0x9C // 领控拨弹盘电机读取状态2命令ID
+#define LK_MOTOR_RUN_CMD_ID 0x88 // 领控拨弹盘电机运行命令ID
+#define LK_MOTOR_STOP_CMD_ID 0x81 // 领控拨弹盘电机停止命令ID
+#define LK_MOTOR_CLEAR_ERROR_CMD_ID 0x9B // 领控拨弹盘电机清除错误位命令ID
 
 typedef enum
 {

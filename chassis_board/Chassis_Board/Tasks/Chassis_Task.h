@@ -14,24 +14,24 @@
 // 量纲转换参数
 #define PI 3.141592f
 #define SQRT2 1.4142135f
-#define M_PER_SEC_TO_RPM 2183.6f // m/s转rpm(注意，与麦轮半径和轮电机减速比有关)公式为 60*MOTOR_REDUCTION_RATIO/（2*pi*WHEEL_RADIUS)
+#define M_PER_SEC_TO_RPM 1934.66f // m/s转rpm(注意，与麦轮半径和轮电机减速比有关)公式为 60*MOTOR_REDUCTION_RATIO/（2*pi*WHEEL_RADIUS)
 #define DEGREE_TO_RAD 0.0172532f //  pi/180
 #define RAD_TO_DEGREE 57.295779f
 #define DM6006_ENC_TO_DEGREE 0.021972f //  360/16384
 
 // 底盘运动学解算相关参数
-#define MOTOR_DISTANCE_TO_CENTER 0.2899f // 轮与地面的接触点到车体中心的距离
-#define MOTOR_DISTANCE_WIDTH 0.41f // 底盘较短的轮距
-#define MOTOR_DISTANCE_LENGTH 0.41f // 底盘较长的轮距
-#define WHEEL_RADIUS 0.06f  //轮半径
-#define MOTOR_REDUCTION_RATIO 13.72f  // 轮电机减速比
-#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   200.04f		//底盘跟随云台时的后零点，单位：度
-#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	290.04f 	// 底盘跟随云台时的右零? 48.52
-#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   20.04f	 	// 底盘跟随云台时的左零点?
-#define CHASSIS_FOLLOW_GIMBAL_ZERO		   110.04f    // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 295.04 195
-
-#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     335.19f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
-
+#define MOTOR_DISTANCE_TO_CENTER 0.3008f // 轮与地面的接触点到车体中心的距离
+#define MOTOR_DISTANCE_WIDTH 0.425395f // 底盘较短的轮距
+#define MOTOR_DISTANCE_LENGTH 0.425395f // 底盘较长的轮距
+#define WHEEL_RADIUS 0.077f  //轮半径
+#define MOTOR_REDUCTION_RATIO 15.6f  // 轮电机减速比
+#define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   70.0f		//底盘跟随云台时的后零点，单位：度
+#define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	160.0f 	// 底盘跟随云台时的右零? 48.52
+#define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   250.0f	 	// 底盘跟随云台时的左零点?
+#define CHASSIS_FOLLOW_GIMBAL_ZERO		   340.0f    // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 295.04 195
+//338.786285 228
+#define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     201.175644f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
+//201.175644
 //小陀螺相关参数
 #define ROTATE_WZ_MAX 12.0  // 小陀螺正向速度,最高速，单位：rad/s
 #define ROTATE_WZ_ABOVE_HIGH 10.0f // 小陀螺正向速度,高速，单位：rad/s
@@ -45,22 +45,24 @@
 #define NAV_MAX_SPEED (4.0f * M_PER_SEC_TO_RPM)   // 导航模式下底盘最大速度，单位m/s * (m/s转rpm)
 
 //底盘控制参数（pid,前馈）
-#define WHEEL_MOTOR_SPEED_PID_KP 10.0f      
+#define WHEEL_MOTOR_SPEED_PID_KP 15.0f      
 #define WHEEL_MOTOR_SPEED_PID_KI 0.002f     
 #define WHEEL_MOTOR_SPEED_PID_KD 0.0f
 #define WHEEL_MOTOR_SPEED_PID_MAX_OUT 16000.0f
 #define WHEEL_MOTOR_SPEED_PID_MAX_IOUT 0.0f//1000.0f
-#define WHEEL_MOTOR_CURRENT_FF 0.5f // 轮电机电流前馈系数
+#define WHEEL_MOTOR_CURRENT_FF 5.0f // 轮电机电流前馈系数
 
-#define CHASSIS_FOLLOW_GIMBAL_PID_KP 280.0f//90.0f
-#define CHASSIS_FOLLOW_GIMBAL_PID_KI 0.005f
-#define CHASSIS_FOLLOW_GIMBAL_PID_KD 120.0f//80.0f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KP 90.0f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KI 0.0005f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KD 80.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT 20000.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT 450.0f
 
-#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KP 400.0f
-#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KI 0.0005f
-#define CHASSIS_FOLLOW_GIMBAL_NAV_PID_KD 230.0f
+#define NAV_CHASSIS_FOLLOW_GIMBAL_PID_KP 150.0f
+#define NAV_CHASSIS_FOLLOW_GIMBAL_PID_KI 0.01f
+#define NAV_CHASSIS_FOLLOW_GIMBAL_PID_KD 60.0f
+#define NAV_CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT 20000.0f
+#define NAV_CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT 450.0f
 
 #define BUFFER_ENERGY_PID_KP 2.5f
 #define BUFFER_ENERGY_PID_KI 0.02f
@@ -80,6 +82,7 @@ typedef struct // 上板传下来的导航相关数据
     uint8_t total_ernergy_remain;
     uint8_t game_start;
     float pass_tunnel_yaw_angle;
+    uint8_t is_arrival_point;
 } nav_ctrl_t;
 
 typedef enum

@@ -40,7 +40,8 @@ union
         uint64_t energy_buffer : 6; //当前底盘剩余缓冲能量
         uint64_t chassis_max_power : 8; //裁判系统传过来的底盘功率上限
         uint64_t game_start : 1; // 比赛是否开始
-        uint64_t reserved : 12;         // 保留位
+        uint64_t is_arrival_point : 1; // 导航是否到达目标点位,到点则慢速小陀螺
+        uint64_t reserved : 11;         // 保留位
     }single_data;
 } __attribute__((packed)) nav_data_u;
 /**************************需要传到下板的底盘数据***************************/
@@ -112,6 +113,7 @@ void Send_Chassis_Task()
         nav_data_u.single_data.energy_buffer = (Power_Heat_Data.buffer_energy > 63) ? 63 : Power_Heat_Data.buffer_energy; // 限制在0~(2^6-1)，一般不会超限
         nav_data_u.single_data.chassis_max_power = (Game_Robot_State.chassis_power_limit > 255) ? 255 : Game_Robot_State.chassis_power_limit;  //限制在0~(2^8-1)，一般不会超限
         nav_data_u.single_data.game_start = (Game_Status.game_progress == 4) ? 1 : 0;
+        nav_data_u.single_data.is_arrival_point = NUC_Data_Receive.is_arrival_point;
 
         send_chassis_data3_u.single_data.big_pitch_state = get_big_pitch_state();
         send_chassis_data3_u.single_data.imu_yaw = float_to_uint(imu.yaw, IMU_YAW_MIN_ANGLE, IMU_YAW_MAX_ANGLE, 16);

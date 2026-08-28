@@ -34,6 +34,7 @@ typedef enum
     AUTOAIM,               // 自瞄模式
     GIMBAL_REMOTE_CONTROL, // 遥控器控制模式
     NAV_SEEK_ENEMY,        // 导航寻敌模式
+    HIT_ENERGY_MECHANISM_or_OUTPOST, // 击打机器人或前哨站模式
     GIMBAL_SAFE,           // 失能模式
     BIG_PITCH_TRANSFORM_PROTECT // 大pitch转换保护模式
 } gimbal_mode_t;
@@ -56,7 +57,8 @@ typedef enum
 typedef enum
 {
     HIT_ROBOT,  // 击打机器人
-    HIT_OUTPOST // 击打前哨站
+    HIT_OUTPOST, // 击打前哨站
+    UPLAND_HIT_OUTPOST, // 在高地击打前哨站
 } pitch_updown_mode_t;
 /*******************************大pitch状态枚举体************************************/
 typedef enum
@@ -83,6 +85,7 @@ typedef struct
     gimbal_motor_control_mode_t big_pitch_mode; // 大pitch电机控制模式
     big_pitch_state_t big_pitch_target_state; // 大pitch目标状态枚举体
     big_pitch_state_t big_pitch_state; // 大pitch状态枚举体
+    bool_t big_pitch_is_transform; // 大pitch是否正在转换
 
     float big_yaw_angle_err;     // 仅用于调试时候观测大yaw角度偏差，不参与云台控制
     float small_yaw_angle_err;   // 仅用于调试时候观测小yaw角度偏差，不参与云台控制
@@ -93,22 +96,27 @@ gimbal_control_t gimbal_control = {
     .gimbal_mode_last = GIMBAL_SAFE,
     .big_pitch_state = STRETCH,
     .big_pitch_target_state = STRETCH,
+    .big_pitch_is_transform = TRUE,
 };
+
 /**************************云台控制模式表，在不同的云台模式下设置对应云台控制逻辑***************************/
 // 云台模式处理函数声明，使用函数名给函数指针赋值之前，该函数必须已经被声明
 static void gimbal_nav_pass_tunnel_handler(void);
 static void gimbal_autoaim_handler(void);
 static void gimbal_remote_control_handler(void);
 static void gimbal_nav_seek_enemy_handler(void);
+static void gimbal_hit_energy_mechanism_or_outpost_handler(void);
 static void gimbal_big_pitch_transform_protect_handler(void);
 static void gimbal_safe_handler(void);
 
 typedef void (*gimbal_handler)(void); // 不同云台模式对应的处理函数
+
 gimbal_handler gimbal_commands[] = {
     [NAV_PASS_TUNNEL] = gimbal_nav_pass_tunnel_handler,
     [AUTOAIM] = gimbal_autoaim_handler,
     [GIMBAL_REMOTE_CONTROL] = gimbal_remote_control_handler,
     [NAV_SEEK_ENEMY] = gimbal_nav_seek_enemy_handler,
+    [HIT_ENERGY_MECHANISM_or_OUTPOST] = gimbal_hit_energy_mechanism_or_outpost_handler,
     [GIMBAL_SAFE] = gimbal_safe_handler,
     [BIG_PITCH_TRANSFORM_PROTECT] = gimbal_big_pitch_transform_protect_handler,
 };
@@ -127,9 +135,9 @@ static void Gimbal_Data_Update(void);
 static gimbal_mode_t Gimbal_Mode_Update(void);
 float Find_Yaw_Min_Angle(float target, float current);
 static void Check_DM_Auto_Enable(void);
-static bool_t Check_Big_Yaw_LostTarget_Wait(gimbal_mode_t last_mode);
+static bool_t Check_LostTarget_Wait(gimbal_mode_t last_mode);
 static fp32 Set_Big_Yaw_Seek_Enemy_Angle(void);
-static fp32 Set_Small_Yaw_Seek_Enemy_Angle(void);
+static fp32 Set_Small_Yaw_Seek_Enemy_Angle(gimbal_mode_t mode);
 static fp32 Pitch_Gravity_Compensation(float pitch_angle_now);
 static fp32 Small_Yaw_Gravity_Compensation(void);
 void Check_Pitch_Angle_Limit(gimbal_motor_control_mode_t mode);
@@ -206,7 +214,7 @@ static void Gimbal_Data_Update(void)
 
 //    gimbal_small_yaw_motor.INS_speed_now =  (-arm_sin_f32(imu.pitch * DEGREE_TO_RAD) * imu.gyro[AXIS_X] + arm_cos_f32(imu.pitch * DEGREE_TO_RAD) * imu.gyro[AXIS_Z])* RAD_TO_DEGREE; // 单位度每秒，做了俯仰速度偏差处理
     gimbal_small_yaw_motor.INS_speed_now = (imu.gyro[AXIS_Z] * RAD_TO_DEGREE) * 0.5f + gimbal_small_yaw_motor.INS_speed_last * 0.5f; // 单位度每秒，做了俯仰速度偏差处理
-    gimbal_small_yaw_motor.INS_angle_now = imu.yaw;//DMIMU_Angle.Yaw;
+    gimbal_small_yaw_motor.INS_angle_now = DMIMU_Angle.Yaw;//imu.yaw;
 
     // 处理小yaw电机位置编码器值的跳变问题
     if (SMALL_YAW_MIDDLE_ENC_ZERO < 1500 && motor_measure_small_yaw.ecd > 6692)
@@ -226,6 +234,8 @@ static void Gimbal_Data_Update(void)
     // debug
     DM_big_yaw_motor.INS_angle_now = gimbal_small_yaw_motor.INS_angle_now + (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);//INS.Yaw;//暂时这样
     //gimbal_small_yaw_motor.INS_angle_now + (SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now);
+    DM_big_yaw_motor.pos_filtered = lpf_coeff * DM_big_yaw_motor.pos + (1.0f - lpf_coeff) * DM_big_yaw_motor.pos_last;
+    DM_big_yaw_motor.pos_last = DM_big_yaw_motor.pos;
     DM_big_yaw_motor.vel_filtered = lpf_coeff * DM_big_yaw_motor.vel + (1.0f - lpf_coeff) * DM_big_yaw_motor.vel_last;
     DM_big_yaw_motor.vel_last = DM_big_yaw_motor.vel;
     
@@ -233,12 +243,12 @@ static void Gimbal_Data_Update(void)
     gimbal_pitch_motor.ENC_angle_set_last = gimbal_pitch_motor.ENC_angle_set;
     gimbal_pitch_motor.INS_speed_set_last = gimbal_pitch_motor.INS_speed_set;
     gimbal_pitch_motor.INS_speed_now = imu.gyro[1] * RAD_TO_DEGREE; 
-    gimbal_pitch_motor.INS_angle_now = imu.pitch;//DMIMU_Angle.Pitch; 
+    gimbal_pitch_motor.INS_angle_now = DMIMU_Angle.Pitch;
 
     // 处理pitch电机位置编码器值的跳变问题
-    if (PITCH_ECD_ANGLE_MAX < 2800 * GM6020_ENC_TO_DEGREE && motor_measure_pitch.ecd < 2800)
+    if (PITCH_ECD_ANGLE_MAX < 2500 * GM6020_ENC_TO_DEGREE && motor_measure_pitch.ecd < 2500)
         gimbal_pitch_motor.ENC_angle_now = (motor_measure_pitch.ecd + 8192) * GM6020_ENC_TO_DEGREE;
-    else if (PITCH_ECD_ANGLE_MIN > 4500 * GM6020_ENC_TO_DEGREE && motor_measure_pitch.ecd > 4500)
+    else if (PITCH_ECD_ANGLE_MIN > 5000 * GM6020_ENC_TO_DEGREE && motor_measure_pitch.ecd > 5000)
         gimbal_pitch_motor.ENC_angle_now = (motor_measure_pitch.ecd - 8192) * GM6020_ENC_TO_DEGREE;
     else
         gimbal_pitch_motor.ENC_angle_now = motor_measure_pitch.ecd * GM6020_ENC_TO_DEGREE;
@@ -249,7 +259,15 @@ static void Gimbal_Data_Update(void)
 
     gimbal_control.gimbal_mode_last = gimbal_control.gimbal_mode;
     gimbal_small_yaw_motor.INS_speed_last = gimbal_small_yaw_motor.INS_speed_now;
+    gimbal_pitch_motor.INS_speed_last = gimbal_pitch_motor.INS_speed_now;
+    gimbal_pitch_motor.INS_angle_last = gimbal_pitch_motor.INS_angle_now;
 
+    if(DM_big_pitch_motor.INS_angle_now < BIG_PITCH_ANGLE_MIN)
+    gimbal_control.big_pitch_state = FOLD;
+    if(DM_big_pitch_motor.INS_angle_now > BIG_PITCH_ANGLE_MAX)
+    gimbal_control.big_pitch_state = STRETCH;
+    gimbal_control.big_pitch_is_transform = (DM_big_pitch_motor.INS_angle_now >= BIG_PITCH_ANGLE_MIN && 
+                                             DM_big_pitch_motor.INS_angle_now <= BIG_PITCH_ANGLE_MAX)? TRUE : FALSE;
 }
 
 /**
@@ -259,14 +277,37 @@ static void Gimbal_Data_Update(void)
 static gimbal_mode_t Gimbal_Mode_Update()
 {
     bool_t check_nav_pass_tunnel = ((rc_ctrl.rc.s[1] == RC_SW_UP) && (NUC_Data_Receive.pass_tunnel_mode == 1));
+    bool_t check_nav_step_down = ((rc_ctrl.rc.s[1] == RC_SW_UP) && (NUC_Data_Receive.chassis_mode == 3));
     bool_t check_autoaim = (NUC_Data_Receive.small_yaw_aim != 0 || NUC_Data_Receive.pitch_aim != 0); // 是否满足自瞄模式，下面以此类推
     bool_t check_rc_ctrl = (rc_ctrl.rc.s[1] == RC_SW_MID);
     bool_t check_nav_seek_enemy = (rc_ctrl.rc.s[1] == RC_SW_UP);
-    bool_t check_big_pitch_transform_protect = (gimbal_control.big_pitch_target_state ^ gimbal_control.big_pitch_state) || (gimbal_control.big_pitch_target_state == FOLD);
-    bool_t check_safe = (rc_ctrl.rc.s[1] == RC_SW_DOWN || toe_is_error(DBUS_TOE) || toe_is_error(DM_IMU_TOE));
-//    ((rc_ctrl.rc.s[1] == RC_SW_DOWN) || toe_is_error(DBUS_TOE) || toe_is_error(DM_IMU_TOE) || toe_is_error(BOARD_ACCEL_TOE) || toe_is_error(BOARD_GYRO_TOE));
+    //bool_t check_hit_energy_mechanism = (NUC_Data_Receive.hit_energy_mechanism == 1 && rc_ctrl.rc.s[1] != RC_SW_DOWN);
+    bool_t check_hit_outpost = (NUC_Data_Receive.pitch_mode == 1 && rc_ctrl.rc.s[1] != RC_SW_DOWN);
+    bool_t check_big_pitch_transform_protect = (gimbal_control.big_pitch_is_transform) || (gimbal_control.big_pitch_target_state == FOLD) || (gimbal_control.big_pitch_state == FOLD);
+    bool_t check_safe = (rc_ctrl.rc.s[1] == RC_SW_DOWN || toe_is_error(DBUS_TOE) || toe_is_error(DM_IMU_GYRO_TOE) || 
+                        toe_is_error(DM_IMU_ACCEL_TOE) || toe_is_error(DM_IMU_ANGLE_TOE) || toe_is_error(DM_IMU_Q_TOE) || 
+                        toe_is_error(BOARD_ACCEL_TOE) || toe_is_error(BOARD_GYRO_TOE));
 
-    if (check_safe)
+    static uint32_t rollover_start_time = 0;
+    static bool_t is_rollover = FALSE;
+    if (my_fabsf(INS.Roll) > 70.0f)
+    {
+        if (rollover_start_time == 0)
+        {
+            rollover_start_time = xTaskGetTickCount();
+        }
+        else if (xTaskGetTickCount() - rollover_start_time > pdMS_TO_TICKS(500))
+        {
+            is_rollover = TRUE;
+        }
+    }
+    else
+    {
+        rollover_start_time = 0;
+        is_rollover = FALSE;
+    }
+
+    if (check_safe || is_rollover)
     {
         return GIMBAL_SAFE; // 失能模式的优先级最高，需要优先判断
     }
@@ -274,13 +315,17 @@ static gimbal_mode_t Gimbal_Mode_Update()
     {
         return BIG_PITCH_TRANSFORM_PROTECT;
     }
-    else if (check_nav_pass_tunnel)
+    else if (check_nav_pass_tunnel || check_nav_step_down)
     {
         return NAV_PASS_TUNNEL;
     }
     else if (check_autoaim)
     {
         return AUTOAIM; // 自瞄的优先级第三高
+    }
+    else if (check_hit_outpost)
+    {
+        return HIT_ENERGY_MECHANISM_or_OUTPOST;
     }
     else if (check_nav_seek_enemy)
     {
@@ -342,21 +387,30 @@ static void Check_DM_Auto_Enable(void)
  * @description: 检查自瞄目标是否丢失，若丢失则大yaw电机原地停两秒防止敌人再次出现，复活赛弃用，联盟赛可开启
  * @return none
  */
-static bool_t Check_Big_Yaw_LostTarget_Wait(gimbal_mode_t last_mode)
+static bool_t Check_LostTarget_Wait(gimbal_mode_t last_mode)
 {
     static uint32_t start_time = 0;
-    static bool_t need_wait = FALSE; // 作为函数返回值
+    static bool_t need_wait = FALSE;                 // 作为函数返回值
+    static uint32_t NAV_HIT_OUTPOST_WAIT_TIME = 1000;  // 打前哨模式 自瞄延时时间
+    static uint32_t NAV_SEEK_ENEMY_WAIT_TIME = 1500; // 正常索敌模式 自瞄大yaw延时时间
 
     if (last_mode == AUTOAIM)
     {
         need_wait = TRUE;
         start_time = xTaskGetTickCount();
     }
+    else if (last_mode != gimbal_control.gimbal_mode) // 不同寻敌模式互切时，取消延时
+    {
+        need_wait = FALSE;
+    }
 
     if (need_wait == TRUE)
     {
-        // 检查是否已等待满1.5秒
-        if (xTaskGetTickCount() - start_time > pdMS_TO_TICKS(1500))
+        if (gimbal_control.gimbal_mode == HIT_ENERGY_MECHANISM_or_OUTPOST && xTaskGetTickCount() - start_time > pdMS_TO_TICKS(NAV_HIT_OUTPOST_WAIT_TIME))
+        {
+            need_wait = FALSE;
+        }
+        else if (xTaskGetTickCount() - start_time > pdMS_TO_TICKS(NAV_SEEK_ENEMY_WAIT_TIME))
         {
             need_wait = FALSE;
         }
@@ -364,7 +418,6 @@ static bool_t Check_Big_Yaw_LostTarget_Wait(gimbal_mode_t last_mode)
 
     return need_wait;
 }
-
 /**
  * @description: 用于计算导航索敌模式下大yaw轴旋转巡航的目标角度,每隔两秒往一个方向转九十度
  * @return {*}
@@ -377,11 +430,11 @@ static fp32 Set_Big_Yaw_Seek_Enemy_Angle(void)
 
     if (seek_wait_flag == 0)
     {
-        big_yaw_angle_set = DM_big_yaw_motor.INS_angle_now + 90.0f;
+        big_yaw_angle_set = DM_big_yaw_motor.INS_angle_now + 2.0f;
         seek_wait_start = xTaskGetTickCount();
         seek_wait_flag = 1;
     }
-    else if (xTaskGetTickCount() - seek_wait_start >= pdMS_TO_TICKS(2000))
+    else if (xTaskGetTickCount() - seek_wait_start >= pdMS_TO_TICKS(10))
     {
         seek_wait_flag = 0;
     }
@@ -393,13 +446,25 @@ static fp32 Set_Big_Yaw_Seek_Enemy_Angle(void)
  * @description: 用于计算导航索敌模式下小yaw轴左右摆动巡航的目标角度
  * @return {*}
  */
-static fp32 Set_Small_Yaw_Seek_Enemy_Angle(void)
+static fp32 Set_Small_Yaw_Seek_Enemy_Angle(gimbal_mode_t mode)
 {
     static float auto_small_yaw_watch = SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE;
     static uint8_t swing_switch_flag = 0;
-    const SwingParams swing_params = {SMALL_YAW_NAV_SEEK_ECD_MIN * GM6020_ENC_TO_DEGREE,
-                                      SMALL_YAW_NAV_SEEK_ECD_MAX * GM6020_ENC_TO_DEGREE,
-                                      SMALL_YAW_NAV_SEEK_STEP};
+    SwingParams swing_params;
+
+    if (mode == HIT_ENERGY_MECHANISM_or_OUTPOST)
+    {
+        swing_params.min_angle = SMALL_YAW_HIT_OUTPOST_ECD_MIN * GM6020_ENC_TO_DEGREE;
+        swing_params.max_angle = SMALL_YAW_HIT_OUTPOST_ECD_MAX * GM6020_ENC_TO_DEGREE;
+        swing_params.step = SMALL_YAW_HIT_OUTPOST_STEP;
+    }
+    else
+    {
+        swing_params.min_angle = SMALL_YAW_NAV_SEEK_ECD_MIN * GM6020_ENC_TO_DEGREE;
+        swing_params.max_angle = SMALL_YAW_NAV_SEEK_ECD_MAX * GM6020_ENC_TO_DEGREE;
+        swing_params.step = SMALL_YAW_NAV_SEEK_STEP;
+    }
+                                      
     if (swing_switch_flag == 0)
     {
         auto_small_yaw_watch += swing_params.step;
@@ -464,7 +529,7 @@ void Check_Pitch_Angle_Limit(gimbal_motor_control_mode_t mode)
  */
 static bool_t Check_Big_Pitch_Angle_Limit(void)
 {
-    if ((DM_big_pitch_motor.INS_angle_now < BIG_PITCH_ANGLE_MIN && DM_big_pitch_motor.INS_speed_set < 0) || (DM_big_pitch_motor.INS_angle_now > BIG_PITCH_ANGLE_MAX && DM_big_pitch_motor.INS_speed_set > 0))
+    if ((DM_big_pitch_motor.INS_angle_now < BIG_PITCH_ANGLE_MIN && DM_big_pitch_motor.INS_speed_set < 0.1f) || (DM_big_pitch_motor.INS_angle_now > BIG_PITCH_ANGLE_MAX && DM_big_pitch_motor.INS_speed_set > -0.1f))
     {
         DM_big_pitch_motor.target_current = 0.0f;
         return TRUE; 
@@ -483,9 +548,24 @@ static float Set_Pitch_Seek_Enemy_Angle(void)
     static float auto_pitch_watch = 0;
     static uint8_t updown_switch_flag = 0;
     const SwingParams swing_params[] = {[HIT_ROBOT] = {PITCH_NAV_SEEK_ENEMY_ANGLE_MIN, PITCH_NAV_SEEK_ENEMY_ANGLE_MAX, PITCH_NAV_SEEK_ENEMY_STEP},
-                                        [HIT_OUTPOST] = {PITCH_NAV_SEEK_OUTPOST_ANGLE_MIN, PITCH_NAV_SEEK_OUTPOST_ANGLE_MAX, PITCH_NAV_SEEK_OUTPOST_STEP}};
-
-    pitch_updown_mode_t seek_mode = (NUC_Data_Receive.pitch_mode == 0) ? HIT_ROBOT : HIT_OUTPOST; // 0打机器人其他打前哨站
+                                        [HIT_OUTPOST] = {PITCH_NAV_SEEK_OUTPOST_ANGLE_MIN, PITCH_NAV_SEEK_OUTPOST_ANGLE_MAX, PITCH_NAV_SEEK_OUTPOST_STEP},
+                                        [UPLAND_HIT_OUTPOST] = {PITCH_UPLAND_NAV_SEEK_OUTPOST_ANGLE_MIN, PITCH_UPLAND_NAV_SEEK_OUTPOST_ANGLE_MAX, PITCH_UPLAND_NAV_SEEK_OUTPOST_STEP}};
+    pitch_updown_mode_t seek_mode;
+    if(NUC_Data_Receive.pitch_mode)
+    {
+        if(NUC_Data_Receive.is_arrival_point)
+        {
+            seek_mode = UPLAND_HIT_OUTPOST;
+        }
+        else
+        {
+            seek_mode = HIT_OUTPOST;
+        }
+    }
+    else
+    {
+        seek_mode = HIT_ROBOT;
+    }
 
     if (updown_switch_flag == 0)
     {
@@ -626,10 +706,7 @@ static void Big_Pitch_Motor_Control(void)
     }
     Calculate_Gimbal_Motor_Target_Current(&DM_big_pitch_motor.nav_angle_pid, POSITION_INS, BIG_PITCH_MOTOR, 
         DM_big_pitch_motor.INS_angle_now, big_pitch_target_angle[gimbal_control.big_pitch_target_state]);
-    if(Check_Big_Pitch_Angle_Limit())
-    {
-        gimbal_control.big_pitch_state = gimbal_control.big_pitch_target_state;
-    }
+    Check_Big_Pitch_Angle_Limit();
 }
 
 /**
@@ -640,13 +717,30 @@ static void Big_Pitch_Motor_Control(void)
  */
 static bool_t ready_to_fold(fp32 angle_now, fp32 target_angle)
 {
-    if(my_fabsf(Find_Yaw_Min_Angle(target_angle, angle_now) - angle_now) < 1.0f)
+    uint16_t PASS_TUNNEL_WAIT_TIME = 800;
+    static bool_t start_time = 0;
+    static bool_t wait_time_flag = 0;
+    if(my_fabsf(Find_Yaw_Min_Angle(target_angle, angle_now) - angle_now) < 2.0f)
     {
-        gimbal_control.big_pitch_target_state = FOLD;
-        return TRUE;
+        if(!wait_time_flag)
+        {
+            wait_time_flag = 1;
+            start_time = xTaskGetTickCount();
+        }
+        if(xTaskGetTickCount() - start_time > PASS_TUNNEL_WAIT_TIME)
+        {
+            return TRUE;
+        }
+        else
+        {
+            wait_time_flag = 0;
+            gimbal_control.big_pitch_target_state = STRETCH;
+            return FALSE;
+        }
     }
     else
     {
+        wait_time_flag = 0;
         gimbal_control.big_pitch_target_state = STRETCH;
         return FALSE;
     }
@@ -689,25 +783,25 @@ static void gimbal_nav_pass_tunnel_handler(void)
 {
     gimbal_control.big_yaw_mode = POSITION_ENC, gimbal_control.small_yaw_mode = POSITION_INS, gimbal_control.pitch_mode = POSITION_INS;
     
-    gimbal_small_yaw_motor.INS_angle_set = Find_Yaw_Min_Angle(NUC_Data_Receive.pass_tunnel_yaw_angle, gimbal_small_yaw_motor.INS_angle_now);
-    Calculate_Gimbal_Motor_Target_Current(&gimbal_small_yaw_motor.angle_pid, POSITION_INS, SMALL_YAW_MOTOR, gimbal_small_yaw_motor.INS_angle_now, gimbal_small_yaw_motor.INS_angle_set);
+    //gimbal_small_yaw_motor.INS_angle_set = Find_Yaw_Min_Angle(NUC_Data_Receive.pass_tunnel_yaw_angle, gimbal_small_yaw_motor.INS_angle_now);
+    gimbal_small_yaw_motor.ENC_angle_set = SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE;
+    Calculate_Gimbal_Motor_Target_Current(&gimbal_small_yaw_motor.angle_pid, POSITION_ENC, SMALL_YAW_MOTOR, gimbal_small_yaw_motor.ENC_angle_now, gimbal_small_yaw_motor.ENC_angle_set);
 
-    fp32 big_yaw_follow_angle = SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now;
+    //fp32 big_yaw_follow_angle = SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE - gimbal_small_yaw_motor.ENC_angle_now;
     // 疑似方向问题
     //fp32 big_yaw_follow_angle = Find_Yaw_Min_Angle(NUC_Data_Receive.pass_tunnel_yaw_angle, DM_big_yaw_motor.INS_angle_now);
-    Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.follow_small_yaw_pid, POSITION_ENC, BIG_YAW_MOTOR, big_yaw_follow_angle, 0);
+    DM_big_yaw_motor.INS_angle_set = Find_Yaw_Min_Angle(NUC_Data_Receive.pass_tunnel_yaw_angle, INS.Yaw);
+    Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.omni_pid, POSITION_ENC, BIG_YAW_MOTOR, INS.Yaw, DM_big_yaw_motor.INS_angle_set);
 
     gimbal_pitch_motor.INS_angle_set = 0.0f;
     Check_Pitch_Angle_Limit(POSITION_INS);
     Calculate_Gimbal_Motor_Target_Current(&gimbal_pitch_motor.angle_pid, POSITION_INS, PITCH_MOTOR, gimbal_pitch_motor.INS_angle_now, gimbal_pitch_motor.INS_angle_set);
     
-    if(my_fabsf(gimbal_small_yaw_motor.INS_angle_set - gimbal_small_yaw_motor.INS_angle_now) < 1.0f)
+    if(ready_to_fold(DM_big_yaw_motor.pos, (NUC_Data_Receive.chassis_mode == 3 ? CHASSIS_FOLLOW_GIMBAL_ZERO : CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO)) && ready_to_fold(INS.Yaw, DM_big_yaw_motor.INS_angle_set))
         gimbal_control.big_pitch_target_state = NUC_Data_Receive.big_pitch_target_state;
-    else
-        gimbal_control.big_pitch_target_state = STRETCH;
     
     gimbal_control.small_yaw_angle_err = gimbal_small_yaw_motor.INS_angle_set - gimbal_small_yaw_motor.INS_angle_now;
-    gimbal_control.big_yaw_angle_err = big_yaw_follow_angle;
+    //gimbal_control.big_yaw_angle_err = big_yaw_follow_angle;
     gimbal_control.pitch_angle_err = gimbal_pitch_motor.INS_angle_set - gimbal_pitch_motor.INS_angle_now;
 }
 /**
@@ -741,7 +835,7 @@ static void gimbal_autoaim_handler(void)
     // 大yaw控制逻辑
     float big_yaw_autoaim_target_angle = Find_Yaw_Min_Angle((NUC_Data_Receive.big_yaw_aim) > 0 ? NUC_Data_Receive.big_yaw_aim - 180 : NUC_Data_Receive.big_yaw_aim + 180, DM_big_yaw_motor.INS_angle_now);
     float big_yaw_autoaim_error_abs = my_fabsf(big_yaw_autoaim_target_angle - DM_big_yaw_motor.INS_angle_now);
-/*
+
     switch (big_yaw_autoaim_state)
     {
     case BIG_YAW_FAST_RETURN:
@@ -785,10 +879,6 @@ static void gimbal_autoaim_handler(void)
         Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.omni_pid, POSITION_INS, BIG_YAW_MOTOR, DM_big_yaw_motor.INS_angle_now, DM_big_yaw_motor.INS_angle_set);
         break;
     }
-*/
-    big_yaw_last_active_target_angle = big_yaw_autoaim_target_angle;
-    DM_big_yaw_motor.INS_angle_set = big_yaw_autoaim_target_angle;
-    Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.omni_pid, POSITION_INS, BIG_YAW_MOTOR, DM_big_yaw_motor.INS_angle_now, big_yaw_autoaim_target_angle);
 
     // 小yaw控制逻辑
     gimbal_small_yaw_motor.INS_angle_set = Find_Yaw_Min_Angle((NUC_Data_Receive.small_yaw_aim) > 0 ? NUC_Data_Receive.small_yaw_aim - 180 : NUC_Data_Receive.small_yaw_aim + 180, gimbal_small_yaw_motor.INS_angle_now);
@@ -814,11 +904,11 @@ static void gimbal_nav_seek_enemy_handler(void)
     //大pitch状态更新
     gimbal_control.big_pitch_target_state = STRETCH;
     // 小yaw控制逻辑
-    gimbal_small_yaw_motor.ENC_angle_set = Set_Small_Yaw_Seek_Enemy_Angle();
+    gimbal_small_yaw_motor.ENC_angle_set = Set_Small_Yaw_Seek_Enemy_Angle(gimbal_control.gimbal_mode);
     Calculate_Gimbal_Motor_Target_Current(&gimbal_small_yaw_motor.angle_pid, POSITION_ENC, SMALL_YAW_MOTOR, gimbal_small_yaw_motor.ENC_angle_now, gimbal_small_yaw_motor.ENC_angle_set);
 
     // 大yaw控制逻辑
-    if (Check_Big_Yaw_LostTarget_Wait(gimbal_control.gimbal_mode_last) == TRUE) // 自瞄刚丢失目标
+    if (Check_LostTarget_Wait(gimbal_control.gimbal_mode_last) == TRUE) // 自瞄刚丢失目标
     {
         DM_big_yaw_motor.INS_angle_set = DM_big_yaw_motor.INS_angle_now; 
     }
@@ -834,6 +924,39 @@ static void gimbal_nav_seek_enemy_handler(void)
     Check_Pitch_Angle_Limit(POSITION_INS);
     Calculate_Gimbal_Motor_Target_Current(&gimbal_pitch_motor.angle_pid, POSITION_INS, PITCH_MOTOR, gimbal_pitch_motor.INS_angle_now, gimbal_pitch_motor.INS_angle_set);
 
+    gimbal_control.small_yaw_angle_err = gimbal_small_yaw_motor.ENC_angle_set - gimbal_small_yaw_motor.ENC_angle_now;
+    gimbal_control.big_yaw_angle_err = DM_big_yaw_motor.INS_angle_set - DM_big_yaw_motor.INS_angle_now;
+    gimbal_control.pitch_angle_err = gimbal_pitch_motor.INS_angle_set - gimbal_pitch_motor.INS_angle_now;
+}
+
+/**
+ * @description: 打击能量机关或前哨站模式下的控制函数
+ * @return 无
+ */
+static void gimbal_hit_energy_mechanism_or_outpost_handler(void)
+{
+    gimbal_control.big_yaw_mode = POSITION_INS, gimbal_control.small_yaw_mode = POSITION_ENC, gimbal_control.pitch_mode = POSITION_INS;
+    if (Check_LostTarget_Wait(gimbal_control.gimbal_mode_last) == TRUE) // 自瞄刚丢失目标
+    {
+        gimbal_small_yaw_motor.ENC_angle_set = gimbal_small_yaw_motor.ENC_angle_now;
+        DM_big_yaw_motor.INS_angle_set = DM_big_yaw_motor.INS_angle_now;
+        gimbal_pitch_motor.INS_angle_set = gimbal_pitch_motor.INS_angle_now;
+    }
+    else // 正常索敌
+    {
+        gimbal_small_yaw_motor.ENC_angle_set = Set_Small_Yaw_Seek_Enemy_Angle(gimbal_control.gimbal_mode);
+        DM_big_yaw_motor.INS_angle_set = Find_Yaw_Min_Angle(NUC_Data_Receive.big_yaw_aim, DM_big_yaw_motor.INS_angle_now);
+        //if(NUC_Data_Receive.hit_energy_mechanism == 1)
+        //gimbal_pitch_motor.INS_angle_set = PITCH_HIT_ENERGY_MECHANISM_ANGLE;
+        //else
+        gimbal_pitch_motor.INS_angle_set = Set_Pitch_Seek_Enemy_Angle();
+    }
+     
+    Calculate_Gimbal_Motor_Target_Current(&gimbal_small_yaw_motor.angle_pid, POSITION_ENC, SMALL_YAW_MOTOR, gimbal_small_yaw_motor.ENC_angle_now, gimbal_small_yaw_motor.ENC_angle_set);
+    Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.nav_angle_pid, POSITION_INS, BIG_YAW_MOTOR, DM_big_yaw_motor.INS_angle_now, DM_big_yaw_motor.INS_angle_set);
+    Check_Pitch_Angle_Limit(POSITION_INS);
+    Calculate_Gimbal_Motor_Target_Current(&gimbal_pitch_motor.angle_pid, POSITION_INS, PITCH_MOTOR, gimbal_pitch_motor.INS_angle_now, gimbal_pitch_motor.INS_angle_set);
+    
     gimbal_control.small_yaw_angle_err = gimbal_small_yaw_motor.ENC_angle_set - gimbal_small_yaw_motor.ENC_angle_now;
     gimbal_control.big_yaw_angle_err = DM_big_yaw_motor.INS_angle_set - DM_big_yaw_motor.INS_angle_now;
     gimbal_control.pitch_angle_err = gimbal_pitch_motor.INS_angle_set - gimbal_pitch_motor.INS_angle_now;
@@ -924,7 +1047,8 @@ static void gimbal_remote_control_handler(void)
     /*********大pitch目标状态更新********/
     if(rc_ctrl.rc.s[0] == RC_SW_DOWN)
     {
-        ready_to_fold(DM_big_yaw_motor.pos, CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO);
+        if(ready_to_fold(DM_big_yaw_motor.pos, CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO))
+        gimbal_control.big_pitch_target_state = FOLD;
     }
     else
     {
@@ -939,7 +1063,7 @@ static void gimbal_remote_control_handler(void)
     }
     else if (gimbal_control.pitch_mode == POSITION_INS)
     {
-        if (pitch_mode_last == SPEED || Check_Big_Yaw_LostTarget_Wait(gimbal_control.gimbal_mode_last) == TRUE) 
+        if (pitch_mode_last == SPEED || Check_LostTarget_Wait(gimbal_control.gimbal_mode_last) == TRUE) 
         {
             gimbal_pitch_motor.INS_angle_set = gimbal_pitch_motor.INS_angle_now;
         }
@@ -977,24 +1101,40 @@ static void gimbal_big_pitch_transform_protect_handler(void)
         big_yaw_INS_angle = INS.Yaw;
     }
 
-    if(gimbal_control.big_pitch_state ^ gimbal_control.big_pitch_target_state)
+    if(gimbal_control.big_pitch_state == FOLD)
     {
-        gimbal_pitch_motor.ENC_angle_set = (PITCH_MACHINE_UP_LIMIT - 8192 * GM6020_ENC_TO_DEGREE);
+        if((gimbal_pitch_motor.ENC_angle_now - ((PITCH_MACHINE_UP_LIMIT) - 8192 * GM6020_ENC_TO_DEGREE)) > 1.5f)
+        gimbal_pitch_motor.give_current = -16000;
+        else
+        {
+        //    gimbal_pitch_motor.ENC_angle_set = ((PITCH_MACHINE_UP_LIMIT) - 8192 * GM6020_ENC_TO_DEGREE);
+        //    Check_Pitch_Angle_Limit(POSITION_ENC);
+        //    Calculate_Gimbal_Motor_Target_Current(&gimbal_pitch_motor.angle_pid, POSITION_ENC, PITCH_MOTOR, gimbal_pitch_motor.ENC_angle_now, gimbal_pitch_motor.ENC_angle_set);
+        //    gimbal_pitch_motor.give_current *= 0.3f;
+            gimbal_pitch_motor.give_current = 0;
+        }
+
+        DM_big_yaw_motor.target_current = 0.0f;
+    }
+    else
+    {
+        gimbal_pitch_motor.ENC_angle_set = ((PITCH_MACHINE_UP_LIMIT) - 8192 * GM6020_ENC_TO_DEGREE);
         Check_Pitch_Angle_Limit(POSITION_ENC);
         Calculate_Gimbal_Motor_Target_Current(&gimbal_pitch_motor.angle_pid, POSITION_ENC, PITCH_MOTOR, gimbal_pitch_motor.ENC_angle_now, gimbal_pitch_motor.ENC_angle_set);
-    }
-    else if(gimbal_control.big_pitch_state == FOLD)
-    {
-        if(my_fabsf(gimbal_pitch_motor.ENC_angle_set - PITCH_MACHINE_UP_LIMIT) > 20)
-        gimbal_pitch_motor.give_current = -2000;
-        else
-        gimbal_pitch_motor.give_current = 0;
 
+        big_yaw_INS_angle = Find_Yaw_Min_Angle(big_yaw_INS_angle, INS.Yaw);
+    //if(my_fabsf(big_yaw_INS_angle - INS.Yaw) > 1.0f)
+    //    DM_big_yaw_motor.target_current = my_sign(big_yaw_INS_angle - INS.Yaw) * 11.0f;
+    //else
+    //{
+        Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.follow_small_yaw_pid, POSITION_ENC, BIG_YAW_MOTOR, INS.Yaw, big_yaw_INS_angle);
+        DM_big_yaw_motor.target_current *= 3.0f;
+    //}
     }
+ 
 
-    big_yaw_INS_angle = Find_Yaw_Min_Angle(big_yaw_INS_angle, INS.Yaw);
-    Calculate_Gimbal_Motor_Target_Current(&DM_big_yaw_motor.follow_small_yaw_pid, POSITION_ENC, BIG_YAW_MOTOR, INS.Yaw, big_yaw_INS_angle);
-    
+
+
     gimbal_small_yaw_motor.ENC_angle_set = SMALL_YAW_MIDDLE_ENC_ZERO * GM6020_ENC_TO_DEGREE;
     Calculate_Gimbal_Motor_Target_Current(&gimbal_small_yaw_motor.angle_pid, POSITION_ENC, SMALL_YAW_MOTOR, gimbal_small_yaw_motor.ENC_angle_now, gimbal_small_yaw_motor.ENC_angle_set);
 }
@@ -1049,6 +1189,9 @@ void Gimbal_Task(void const *argument)
         //Vofa_Send_Data4(DM_big_yaw_motor.target_current, DM_big_yaw_motor.toq, DM_big_yaw_motor.INS_speed_set, DM_big_yaw_motor.INS_speed_now);
         //Vofa_Send_Data4(DM_big_yaw_motor.pos, DM_big_pitch_motor.p_int, DM_big_pitch_motor.v_int, DM_big_pitch_motor.t_int);
 		//Vofa_Send_Data4(gimbal_small_yaw_motor.give_current, motor_measure_small_yaw.given_current, imu.yaw, 0);
+        //Vofa_Send_Data4(gimbal_pitch_motor.INS_angle_set, gimbal_pitch_motor.INS_angle_now, gimbal_small_yaw_motor.INS_angle_set, gimbal_small_yaw_motor.INS_angle_now);
+        //Vofa_Send_Data4(imu.gyro[1], imu.accel[2], 0, 0);
+        //Vofa_Send_Data4(gimbal_pitch_motor.ENC_angle_now, gimbal_pitch_motor.ENC_angle_set, gimbal_control.big_pitch_state, DM_big_pitch_motor.INS_angle_now);
         cnt == 120 ? cnt = 1 : cnt++; // div等于2,3,4,5的最小公倍数时重置
         vTaskDelay(1);
     }
@@ -1061,6 +1204,5 @@ void Gimbal_Task(void const *argument)
  */
 uint8_t get_big_pitch_state(void)
 {
-    return (gimbal_control.big_pitch_state ^ gimbal_control.big_pitch_target_state ? 
-            0:((gimbal_control.big_pitch_state ^ FOLD) + 1));
+    return (gimbal_control.big_pitch_is_transform? 0 : ((gimbal_control.big_pitch_state ^ FOLD) + 1));
 }

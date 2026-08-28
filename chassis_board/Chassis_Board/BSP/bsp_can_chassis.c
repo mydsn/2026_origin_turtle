@@ -29,8 +29,8 @@
 #define V_MAX 45.0f
 #define T_MIN -15.0f
 #define T_MAX 15.0f
-#define P_MIN -12.56637f
-#define P_MAX 12.56637f
+#define P_MIN -12.5664f
+#define P_MAX 12.5664f
 /*********************************导航数据解析参数*******************************************/
 #define NAV_MAX_SPEED 10.0f // 导航最大速度
 #define NAV_MIN_SPEED -10.0f // 导航最小速度
@@ -229,6 +229,7 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
             nav_ctrl.buffer_energy_remain = ((rx_data[5] & 0x07) << 3) | (rx_data[4] >> 5);
             nav_ctrl.referee_power_limit = ((rx_data[6] & 0x07) << 5) | (rx_data[5] >> 3);
             nav_ctrl.game_start = (rx_data[6] >> 3) & 0x01;
+            nav_ctrl.is_arrival_point = (rx_data[6] >> 4) & 0x01;
             detect_hook(NAV_TOE);
             break;
         }
