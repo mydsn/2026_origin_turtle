@@ -430,7 +430,7 @@ static fp32 Set_Big_Yaw_Seek_Enemy_Angle(void)
 
     if (seek_wait_flag == 0)
     {
-        big_yaw_angle_set = DM_big_yaw_motor.INS_angle_now + 2.0f;
+        big_yaw_angle_set = DM_big_yaw_motor.INS_angle_now + 5.0f;
         seek_wait_start = xTaskGetTickCount();
         seek_wait_flag = 1;
     }

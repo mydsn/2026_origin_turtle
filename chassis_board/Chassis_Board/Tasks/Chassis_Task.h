@@ -28,8 +28,7 @@
 #define CHASSIS_FOLLOW_GIMBAL_BACK_ZERO   70.0f		//底盘跟随云台时的后零点，单位：度
 #define CHASSIS_FOLLOW_GIMBAL_RIGHT_ZERO	160.0f 	// 底盘跟随云台时的右零? 48.52
 #define CHASSIS_FOLLOW_GIMBAL_LEFT_ZERO   250.0f	 	// 底盘跟随云台时的左零点?
-#define CHASSIS_FOLLOW_GIMBAL_ZERO		   340.0f    // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 295.04 195
-//338.786285 228
+#define CHASSIS_FOLLOW_GIMBAL_ZERO		   340.0f    // 底盘跟随云台时的零点，同时也是小陀螺模式下底盘vx(前进)正方向 295.04 195//338.786285 228
 #define CHASSIS_FOLLOW_GIMBAL_FOLD_ZERO     201.175644f   // 大pitch折叠时，底盘跟随云台时的yaw零点，单位：度 139.98
 //201.175644
 //小陀螺相关参数
@@ -52,9 +51,9 @@
 #define WHEEL_MOTOR_SPEED_PID_MAX_IOUT 0.0f//1000.0f
 #define WHEEL_MOTOR_CURRENT_FF 5.0f // 轮电机电流前馈系数
 
-#define CHASSIS_FOLLOW_GIMBAL_PID_KP 90.0f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KP 50.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_KI 0.0005f
-#define CHASSIS_FOLLOW_GIMBAL_PID_KD 80.0f
+#define CHASSIS_FOLLOW_GIMBAL_PID_KD 0.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_OUT 20000.0f
 #define CHASSIS_FOLLOW_GIMBAL_PID_MAX_IOUT 450.0f
 

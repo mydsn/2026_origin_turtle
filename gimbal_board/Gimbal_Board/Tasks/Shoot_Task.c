@@ -42,7 +42,7 @@ shoot_control_t shoot_control = {
 };
 
 /*****************************************************************根据裁判系统发射数据进行弹速闭环********************************************************************************/
-#define DEBUG_MODE 0 // 日常调试1，比赛前改0
+#define DEBUG_MODE 1 // 日常调试1，比赛前改0
 
 #if HAVE_REFEREE_SYSTEM
 #define USE_REFEREE_BULLET_SPEED_LOOP 1 // 1:对裁判系统传回的弹速闭环，外环控弹速（因为裁判系统传回的弹速数据是发射一发子弹传一次，频率不固定，所以只能用状态机控制，不用pid)，内环控摩擦轮3508转速
@@ -524,7 +524,7 @@ void Shoot_Task(void const *argument)
 		Allocate_Can_Msg(fric_motor[0].give_current, fric_motor[1].give_current, 0, 0, CAN_FRIC_CMD);
 		Allocate_Can_Msg(LK_MOTOR_TORQUE_CONTROL_CMD_ID, 0, LK_dial_motor.give_current, 0, CAN_DIAL_CMD);
 		vTaskDelay(2);
-		if (cnt % 25 == 0)
+		if (cnt % 2 == 0)
 		{
 			Allocate_Can_Msg(LK_MOTOR_READ_ERROR_CMD_ID, 0, 0, 0, CAN_DIAL_CMD);
 		}
